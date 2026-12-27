@@ -50,7 +50,11 @@
   // with no button to turn it back on, so it no longer counts.
   const unmute = v => typeof v !== 'string' ? v : v[0] === '{' ? v.replace(/"(muted?)":(?:true|1)(?=[,}])/g, '"$1":false') : v;
   SP.getItem = function (k) { const v = g0.call(this, pre + k); return !CFG.snd || !FG || v === null ? v : k === 'toyBoxMute' ? '0' : k === 'tankSound' ? 'on' : unmute(v).replace(/"snd":0(?=[,}])/, '"snd":1'); };
-  SP.setItem = function (k, v) { return s0.call(this, pre + k, v); };
+  // games catch a save that doesn't fit and say nothing, so the page is told here and shows the message (games.src.js: noRoom)
+  SP.setItem = function (k, v) {
+    try { s0.call(this, pre + k, v); } catch (e) { try { FG.noRoom(pre + k); } catch (x) {} throw e; }
+    try { FG.saved(pre + k); } catch (x) {}
+  };
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
   // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
   window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
@@ -527,6 +531,8 @@ body.keys #ctl.m1,body.keys #ctl.m2{display:none}body:not(.keys) #keysH{display:
 #lOff,#end .row button,#pause .row button{background:#e8e4f1}
 #eS{display:flex;gap:8px}#eS i{width:78px;height:78px;display:block}#eS i.on{animation:st .5s cubic-bezier(.3,1.7,.5,1) both}
 #eS svg{width:100%;height:100%}
+#end .card>*{order:1}#end .card>#eV,#end .card>#eT,#end .card>#eS,#end .card>#eP,#end .card>#eN{order:0}/* a new car is told above the numbers */
+#end #again{position:sticky;bottom:12px;z-index:1;flex:none}/* a long result list scrolls behind it on a phone, so the next race is always one tap away */
 @keyframes st{0%{transform:scale(0) rotate(-60deg)}100%{transform:none}}
 #eV{width:92px;height:92px;border-radius:50%;margin:-6px 0}
 #eP{font-weight:700;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
@@ -540,7 +546,7 @@ body.keys #ctl.m1,body.keys #ctl.m2{display:none}body:not(.keys) #keysH{display:
 <div id="home" class="scr"><h1>Donut Drift</h1><div class="grow"></div>
   <div id="pick"><div class="top"><button class="arr" id="cPrev" aria-label="Car before">◀</button><div><div id="carN"></div></div><button class="arr" id="cNext" aria-label="Next car">▶</button></div><div id="carS"></div>
     <div class="sw" id="paints"></div><div class="sw" id="smokes"></div></div>
-  <div id="go"><button id="allC">All cars</button><button class="big" id="drive">Drive!</button></div><div id="ver">Version 11</div></div>
+  <div id="go"><button id="allC">All cars</button><button class="big" id="drive">Drive!</button></div><div id="ver">Version 12</div></div>
 <div id="cars" class="scr hide"><div class="ch"><button id="caB">Back</button><div><h2>All cars</h2><div id="caN"></div></div></div><div id="caL"></div></div>
 <button id="noS" class="hide">No sound?</button><div id="sound" class="scr hide"><div class="card"><h2 id="soT"></h2><p id="soX"></p><div class="row"><button class="big" id="soY">Yes</button><button id="soN">No</button></div><p id="soR"></p></div></div>
 <button id="mute" aria-label="Sound on or off"></button>
@@ -1475,7 +1481,7 @@ function readIn() {
   let st = (K.r ? 1 : 0) - (K.l ? 1 : 0), dr = !!K.p, br = K.d ? 1 : 0; const dn = {}; let kn = 0;
   for (const [, p] of PT) { let on = p.own; if (p.own !== 'cS') { on = null; for (const id of ['cD', 'cB']) { const r = $(id).getBoundingClientRect(); if (r.width && p.x > r.left - 14 && p.x < r.right + 14 && p.y > r.top - 10 && p.y < r.bottom + 40) { on = id; break; } } } if (!on) continue; dn[on] = 1; if (on === 'cS') { const r = $('cS').getBoundingClientRect(), v = clamp((p.x - r.left - r.width / 2) / (r.width * .3), -1, 1); st = Math.abs(v) < .12 ? 0 : v; kn = v; } else if (on === 'cD') dr = true; else br = 1; }
   if (SAVE.mode === 0 && (K.l || K.r || K.u || K.d)) dr = true; for (const id in BT) $(id).classList.toggle('dn', !!dn[id] || id === 'cD' && dr); $('cS').lastElementChild.style.transform = `translateX(${(kn || st) * 30}%)`;
-  IN.steer = st; IN.drift = dr; IN.gas = br ? 0 : 1; // the car speeds up by itself in every mode IN.brake = br;
+  IN.steer = st; IN.drift = dr; IN.gas = br ? 0 : 1; IN.brake = br; // the car speeds up by itself in every mode
 }
 const touchy = e => { if (e.pointerType !== 'mouse') document.body.classList.remove('keys'); };
 addEventListener('pointerdown', e => { ac(e.pointerType === 'mouse'); touchy(e); }, true);
@@ -1484,6 +1490,8 @@ $('ctl').addEventListener('pointerdown', e => { const b = e.target.closest('#ctl
 addEventListener('pointermove', e => { const p = PT.get(e.pointerId); if (!p) return; p.x = e.clientX; p.y = e.clientY; readIn(); });
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (PT.delete(e.pointerId)) readIn(); });
 for (const k of ['touchstart', 'touchmove']) $('race').addEventListener(k, e => { if (!e.target.closest('button')) e.preventDefault(); }, { passive: false });
+// browsers make no click while another finger still rests on the screen, as at the end of a race, so then a lifted finger presses the button itself
+document.addEventListener('touchend', e => { if (!e.touches.length || !e.cancelable) return; const b = e.target.closest && e.target.closest('.scr button, #les button:not(#leH), #pz'); if (!b || b.disabled) return; const t = e.changedTouches[0], r = b.getBoundingClientRect(); e.preventDefault(); if (t.clientX > r.left - 12 && t.clientX < r.right + 12 && t.clientY > r.top - 12 && t.clientY < r.bottom + 12) b.click(); }, { passive: false });
 addEventListener('contextmenu', e => e.preventDefault());
 const KM = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'p', ShiftLeft: 'p', ShiftRight: 'p' };
 addEventListener('keydown', e => {
@@ -1558,11 +1566,16 @@ function tick(h) {
 }
 const HR = 1.05; function trailHome(h, a) { trail(h, Math.cos(a) * HR, Math.sin(a) * HR, a + .75, 5.2, .3, 0, 0, a + 2.4); }
 
+// first screen: the car sits in the space the title and the car card leave free, and is drawn smaller when that space is small
+function homeCam(w, H, asp, f) {
+  const a = $('home').querySelector('h1').getBoundingClientRect(), b = $('pick').getBoundingClientRect(); if (!b.height || b.top - a.bottom < 40) return;
+  const y0 = a.bottom, y1 = b.top, v = .66, D = Math.max(12, H / (2 * Math.tan(v / 2)) * Math.max(4.6 / (y1 - y0), 7.4 / w)); CAM.t = [0, .8, 0]; CAM.e = [0, .8 + Math.sin(f) * D, Math.cos(f) * D]; const P = persp(v, asp, .5, 700); P[9] -= 1 - (y0 + y1) / H; CAM.V = mul(P, lookAt(CAM.e, CAM.t));
+}
 function frame() {
   if (!$('cars').classList.contains('hide')) { thumb(); return; }
   const w = cv.clientWidth, H = cv.clientHeight, asp = w / H, tall = asp < .85; let things = [], lamps = null; const c = carMesh2(); let x, z, hd, steer = 0, spin = 0, roll = 0, pitch = 0, brake = false;
   if (mode === 'home') {
-    const a = -hs * 1.5; x = Math.cos(a) * HR; z = Math.sin(a) * HR; hd = a + .75; steer = .5; spin = hs * 9; roll = .05; const wide = asp > 1.2 && H < 540, D = tall ? Math.max(asp > .6 ? 13.8 : 12, 8.9 / asp) : wide ? 11.8 : 13, f = .62; CAM.t = [wide ? 4 : 0, tall ? (asp > .6 ? -.7 : -1.9) : wide ? 0 : -1.25, 0]; CAM.e = [CAM.t[0], CAM.t[1] + Math.sin(f) * D, Math.cos(f) * D]; CAM.V = mul(persp(.66 * (tall ? 1.15 : 1), asp, .5, 700), lookAt(CAM.e, CAM.t));
+    const a = -hs * 1.5; x = Math.cos(a) * HR; z = Math.sin(a) * HR; hd = a + .75; steer = .5; spin = hs * 9; roll = .05; const wide = asp > 1.2 && H < 540, D = tall ? Math.max(asp > .6 ? 13.8 : 12, 8.9 / asp) : wide ? 11.8 : 13, f = .62; CAM.t = [wide ? 4 : 0, tall ? (asp > .6 ? -.7 : -1.9) : wide ? 0 : -1.25, 0]; CAM.e = [CAM.t[0], CAM.t[1] + Math.sin(f) * D, Math.cos(f) * D]; CAM.V = mul(persp(.66 * (tall ? 1.15 : 1), asp, .5, 700), lookAt(CAM.e, CAM.t)); if (!wide) homeCam(w, H, asp, f);
   } else {
     x = S.x; z = S.z; hd = S.ph + S.be; steer = clamp(S.dr ? -S.be * .75 + S.st * .15 : S.st * .4, -.6, .6); spin = wheelA; roll = S.roll; pitch = clamp((S.v - cd) * .006 * S.U.lean, -.09, .09); brake = S.brakeOn;
     if (LS) lesCam(w, H, asp); else {

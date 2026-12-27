@@ -51,7 +51,11 @@
   // with no button to turn it back on, so it no longer counts.
   const unmute = v => typeof v !== 'string' ? v : v[0] === '{' ? v.replace(/"(muted?)":(?:true|1)(?=[,}])/g, '"$1":false') : v;
   SP.getItem = function (k) { const v = g0.call(this, pre + k); return !CFG.snd || !FG || v === null ? v : k === 'toyBoxMute' ? '0' : k === 'tankSound' ? 'on' : unmute(v).replace(/"snd":0(?=[,}])/, '"snd":1'); };
-  SP.setItem = function (k, v) { return s0.call(this, pre + k, v); };
+  // games catch a save that doesn't fit and say nothing, so the page is told here and shows the message (games.src.js: noRoom)
+  SP.setItem = function (k, v) {
+    try { s0.call(this, pre + k, v); } catch (e) { try { FG.noRoom(pre + k); } catch (x) {} throw e; }
+    try { FG.saved(pre + k); } catch (x) {}
+  };
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
   // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
   window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
@@ -410,6 +414,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 @keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1200px)}}
 #house{position:absolute;left:20px;top:30px;font-size:110px;line-height:1}
 #barn{position:absolute;left:760px;top:14px;width:170px;height:140px}
+#house,#barn{transform-origin:50% 100%}.crop #house{transform:scale(.45)}.crop #barn{transform:scale(.4)}
 #soil{position:absolute;left:26px;top:160px;width:464px;height:340px;border-radius:18px;background:#a8743f;box-shadow:inset 0 0 0 6px #8a5a2b}
 #pen{position:absolute;left:530px;top:160px;width:450px;height:370px;border-radius:14px;background:#a6dc7c;
   box-shadow:inset 0 0 0 7px #fff7e6,inset 0 0 0 10px #c79a62}
@@ -661,7 +666,8 @@ const W = 1000, H = 700, world = $('world'), field = $('field'), layer = $('laye
 let SC = 1, OX = 0, OY = 0;
 function resize() {   // short wide screens (phones) crop some sky so the farm stays big
   const r = field.getBoundingClientRect(); SC = Math.min(r.width / W, r.height / H); OX = (r.width - W * SC) / 2; OY = (r.height - H * SC) / 2;
-  if (r.width / W > r.height / H * 1.1) { SC = Math.min(r.width / W, r.height / (H - 120)); OX = (r.width - W * SC) / 2; OY = r.height - H * SC; } world.style.transform = `translate(${OX}px,${OY}px) scale(${SC})`; }
+  const crop = r.width / W > r.height / H * 1.1; world.classList.toggle('crop', crop);   // the house and barn shrink so they stay whole
+  if (crop) { SC = Math.min(r.width / W, r.height / (H - 90)); OX = (r.width - W * SC) / 2; OY = r.height - H * SC; } world.style.transform = `translate(${OX}px,${OY}px) scale(${SC})`; }
 addEventListener('resize', resize); setTimeout(resize, 50);
 const toWorld = (cx, cy) => { const r = field.getBoundingClientRect(); return [(cx - r.left - OX) / SC, (cy - r.top - OY) / SC]; };
 function fx(x, y, t, size) { const e = document.createElement('div'); e.className = 'fx'; e.textContent = t; e.style.left = x + 'px'; e.style.top = y + 'px'; if (size) e.style.fontSize = size + 'px'; world.appendChild(e); setTimeout(() => e.remove(), 1150); }

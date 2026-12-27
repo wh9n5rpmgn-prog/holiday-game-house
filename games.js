@@ -27,6 +27,8 @@
 @media (max-width:700px){#title .mgKeys{display:none}}
 @media (max-width:389px){#app.mini.myhouse #title{visibility:hidden;font-size:0}}
 #mgToast{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:30;background:#fff;color:#1f2a24;border-radius:20px;padding:10px 20px;font-weight:600;font-size:20px;box-shadow:0 6px 0 rgba(0,0,0,.2);display:none;text-align:center;max-width:90%}
+#mgFull{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:60;box-sizing:border-box;width:min(560px,calc(100% - 20px));background:#fff;color:#1f2a24;border:4px solid var(--gold);border-radius:20px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.3;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#mgFull[hidden]{display:none}#mgFull p{margin:0;flex:1}#mgFull button{flex:none;background:var(--gold);color:#1f2a24;border-radius:14px;min-width:60px;min-height:48px;font-size:18px;font-weight:600}
 #moreGames .g .ic img{height:1.35em;display:block;margin:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 #moreGames .mrow.quick{grid-template-columns:repeat(3,minmax(0,1fr))}#moreGames .mrow.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:620px){#moreGames .mrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#moreGames .mrow.q4{gap:7px}#moreGames small{display:none}#moreGames .g{padding:7px 3px 9px;font-size:15px;border-radius:18px}#moreGames .q4 .g{font-size:14px}#moreGames .g .ic{font-size:34px}#moreGames .g .age{font-size:13px;padding:1px 7px;margin-top:auto}}
@@ -51,6 +53,22 @@
 @media (max-width:374px){#app.many #bgm{display:none}}
 @media (max-height:345px){#app.playing.many #top{gap:4px}#app.playing.many #modes button{min-height:44px}}`;
   document.head.appendChild(css);
+
+  // ---- the browser's storage is full: say so, because new progress is lost ----
+  // Every failed save counts, on this page and in the mini games (kit.js). One that works a moment later, after a game made room itself, is forgotten.
+  const unsaved = new Set(), full = document.createElement('div'); let fullT = 0, calmTill = 0; full.id = 'mgFull'; full.setAttribute('role', 'alert'); full.hidden = true; app.appendChild(full);
+  const pictures = () => { try { return Object.keys(localStorage).filter(k => /artStudioGallery$/.test(k)).reduce((n, k) => n + localStorage[k].length, 0) > 60000; } catch (e) { return false; } };
+  FG.saved = k => { if (unsaved.delete(k) && !unsaved.size) full.hidden = true; };
+  FG.noRoom = k => {
+    unsaved.add(k); if (fullT || !full.hidden || Date.now() < calmTill) return;
+    fullT = setTimeout(() => {
+      fullT = 0; if (!unsaved.size) return;
+      full.innerHTML = `<p><b>There is no room left to save on this device.</b> New progress may be lost. Grown-ups: ${pictures() ? 'open the Art Studio, tap My Gallery and remove some pictures.' : 'tap Save files and make a backup to keep what is saved now.'}</p><button type="button">OK</button>`;
+      full.querySelector('button').onclick = () => { full.hidden = true; calmTill = Date.now() + 20 * 60000; }; full.hidden = false;
+    }, 1200);
+  };
+  const SP = Storage.prototype, put = SP.setItem;
+  SP.setItem = function (k, v) { try { put.call(this, k, v); } catch (e) { FG.noRoom(k); throw e; } FG.saved(k); };
 
   // ---- cards ----
   // Four good first games per level (4 and under, 5 to 7, 8 and up); the level is the player's own.
@@ -125,7 +143,7 @@
     const home = document.getElementById('home'); scroll = home.scrollTop;
     FG.stopAll(); cur = g; const told = id === 'place' && toast.style.display === 'block'; if (!told) toast.style.display = 'none'; toast.style.top = told ? '130px' : ''; toast.style.pointerEvents = 'none'; // back in the house: keep saying what was earned
     const s = stars(); s.jar = s.jar || {}; s.now = ['me']; stars0 = s.jar.me || 0; bells0 = FG.bells | 0; opened = Date.now(); try { localStorage.setItem(starKey(), JSON.stringify(s)); } catch (e) {}
-    app.classList.remove('dollhouse', 'visiting', 'cardup'); frame = document.createElement('iframe'); frame.title = g.t; frame.allow = 'autoplay; fullscreen'; frame.src = 'g/' + id + '.html?v=c445cade64';
+    app.classList.remove('dollhouse', 'visiting', 'cardup'); frame = document.createElement('iframe'); frame.title = g.t; frame.allow = 'autoplay; fullscreen'; frame.src = 'g/' + id + '.html?v=eb64e2c8e5';
     frame.onload = () => { try { const w = frame.contentWindow; w.focus(); ['pointerdown', 'keydown'].forEach(n => w.addEventListener(n, () => { touched = true; }, true)); } catch (e) {} };
     scr.replaceChildren(frame); app.classList.add('mini'); app.classList.toggle('myhouse', id === 'place'); app.classList.toggle('side', !!g.side); FG.show('mini', g.t); label = back.textContent; playing(id === 'place' ? null : 'm:' + id); if (id !== 'place') { const d = destOf('m:' + id); FG.say(d && d.parts.length > 1 ? d.parts.find(p => p.k === 'm:' + id).t : g.t); }
     if (matchMedia('(hover:hover) and (pointer:fine)').matches) { const k = document.createElement('span'); k.className = 'mgKeys'; k.textContent = '⌨️ ' + g.keys; document.getElementById('title').append(k); }

@@ -51,7 +51,11 @@
   // with no button to turn it back on, so it no longer counts.
   const unmute = v => typeof v !== 'string' ? v : v[0] === '{' ? v.replace(/"(muted?)":(?:true|1)(?=[,}])/g, '"$1":false') : v;
   SP.getItem = function (k) { const v = g0.call(this, pre + k); return !CFG.snd || !FG || v === null ? v : k === 'toyBoxMute' ? '0' : k === 'tankSound' ? 'on' : unmute(v).replace(/"snd":0(?=[,}])/, '"snd":1'); };
-  SP.setItem = function (k, v) { return s0.call(this, pre + k, v); };
+  // games catch a save that doesn't fit and say nothing, so the page is told here and shows the message (games.src.js: noRoom)
+  SP.setItem = function (k, v) {
+    try { s0.call(this, pre + k, v); } catch (e) { try { FG.noRoom(pre + k); } catch (x) {} throw e; }
+    try { FG.saved(pre + k); } catch (x) {}
+  };
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
   // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
   window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
@@ -2583,7 +2587,7 @@ function drawIntro() {
   outlined(def.name, W / 2, 118, 60, '#ffcf3f'); outlined((def.verb || 'drawn') + ' by ' + def.by, W / 2, 150, 20, '#fff');
   const s = Math.min(1, sceneT * 3);
   spr(IMG[def.img], def.f[Math.floor(T * 7) % def.f.length], 200, 420, def.sc * s, false, def.foot, def.fs);
-  def.tips.forEach(([ic, tx], i) => { const y = 230 + i * 70; cx.fillStyle = 'rgba(255,255,255,0.12)'; rr(380, y - 40, 540, 60, 14); cx.fill();
+  def.tips.forEach(([ic, tx], i) => { const y = 230 + i * 70; cx.fillStyle = 'rgba(255,255,255,0.12)'; rr(380, y - 40, 540, 60, 14); cx.fill(); cx.fillStyle = '#fff';
     cx.font = '36px system-ui'; cx.textAlign = 'center'; cx.fillText(ic, 420, y + 2); cx.font = 'bold 20px system-ui'; cx.textAlign = 'left'; cx.fillStyle = '#fff'; wrap(tx, 455, y - 12, 450, 24); });
   const how = SAVE.two ? (touchMode ? 'Tank: left buttons    Icy Hot: right buttons' : 'Tank: A D, W jumps, SPACE fires    Icy Hot: ◀ ▶, ▲ jumps, ENTER fires') : touchMode ? '' : '◀ ▶ move    ▲ jumps    hold SPACE to fire';
   if (how) outlined(how, W / 2 + (SAVE.two && !touchMode ? 170 : 160), 437, SAVE.two ? 16 : 20, '#9dff9d');
