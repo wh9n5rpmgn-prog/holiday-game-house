@@ -699,7 +699,7 @@ async function playMemory() {
     } else {
       speak(CH[deck[b]].n); say(`${CH[deck[a]].n} and ${CH[deck[b]].n}. Not a pair.`, `${CH[deck[b]].n}. Not a pair.`);
       await sleep(1700); els[a].turn(false, els[a].place); els[b].turn(false, els[b].place);
-      turn = 1 - turn; bar(score, turn); await sleep(300); say(`${P[turn].name}'s turn!`);
+      turn = 1 - turn; bar(score, turn); await sleep(300); say(P[turn].you ? 'Your turn!' : `${P[turn].name}'s turn!`);
     }
   }
   window.onresize = null;
