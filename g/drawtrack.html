@@ -52,6 +52,8 @@
   SP.getItem = function (k) { const v = g0.call(this, pre + k); return !CFG.snd || !FG || v === null ? v : k === 'toyBoxMute' ? '0' : k === 'tankSound' ? 'on' : unmute(v).replace(/"snd":0(?=[,}])/, '"snd":1'); };
   SP.setItem = function (k, v) { return s0.call(this, pre + k, v); };
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
+  // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
+  window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
   // ---- voice and sound: same voice as the page, and quiet when the page is quiet ----
   const quiet = () => { if (document.hidden) return true; try { return !!FG && !FG.sound; } catch (e) { return false; } };   // also while the tab is in the background, or its music would play on
   if (window.speechSynthesis) {
@@ -207,7 +209,7 @@
     put(el, n, o) { if (!el) return; const old = el.nextElementSibling; if (old && old.classList.contains('crewRow')) old.remove(); el.insertAdjacentHTML('afterend', CREW.row(n, o)); },
     hi(c, lines) { const l = lines || HI; return l[(said++) % l.length].replace('{n}', c.n).replace('{you}', CREW.me ? ', ' + CREW.me : ''); },
     // a friend's own idea next to a question. It is a real guess, so it can be wrong.
-    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${tidy(o.label).toLowerCase()}. What do you think?</span>`; },
+    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${String(o.label).replace(/[<>&"'`\\]/g, '').trim().slice(0, 60).toLowerCase()}. What do you think?</span>`; },
     // one friend now and then pops up at the bottom edge, says something and leaves. Taps go through everything but the friend.
     visit(o) {
       if (!list.length) return; const lines = mix_(o.lines);
@@ -438,6 +440,7 @@ p{margin:4px 0 10px;font-size:17px}
 @keyframes fl{to{background:#ff4d6d;color:#fff}}
 #ped1{left:16px}#ped2{right:16px}#ped1.solo{left:auto;right:16px}
 #quit{position:absolute;top:6px;left:6px;width:52px;font-size:22px;padding:0}
+@media (max-width:480px){#lapbox{left:64px;right:6px;transform:none;gap:4px;justify-content:center}.pill{font-size:15px;padding:0 9px}}
 #big{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(64px,15vw,150px);font-weight:800;color:#fff;-webkit-text-stroke:4px var(--ink);pointer-events:none;white-space:nowrap;z-index:3}
 .res{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;padding:2px 0}
 .res img{width:48px;height:48px;image-rendering:pixelated}.res .t{margin-left:auto}

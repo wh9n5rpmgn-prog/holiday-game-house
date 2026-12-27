@@ -53,6 +53,8 @@
   SP.getItem = function (k) { const v = g0.call(this, pre + k); return !CFG.snd || !FG || v === null ? v : k === 'toyBoxMute' ? '0' : k === 'tankSound' ? 'on' : unmute(v).replace(/"snd":0(?=[,}])/, '"snd":1'); };
   SP.setItem = function (k, v) { return s0.call(this, pre + k, v); };
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
+  // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
+  window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
   // ---- voice and sound: same voice as the page, and quiet when the page is quiet ----
   const quiet = () => { if (document.hidden) return true; try { return !!FG && !FG.sound; } catch (e) { return false; } };   // also while the tab is in the background, or its music would play on
   if (window.speechSynthesis) {
@@ -208,7 +210,7 @@
     put(el, n, o) { if (!el) return; const old = el.nextElementSibling; if (old && old.classList.contains('crewRow')) old.remove(); el.insertAdjacentHTML('afterend', CREW.row(n, o)); },
     hi(c, lines) { const l = lines || HI; return l[(said++) % l.length].replace('{n}', c.n).replace('{you}', CREW.me ? ', ' + CREW.me : ''); },
     // a friend's own idea next to a question. It is a real guess, so it can be wrong.
-    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${tidy(o.label).toLowerCase()}. What do you think?</span>`; },
+    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${String(o.label).replace(/[<>&"'`\\]/g, '').trim().slice(0, 60).toLowerCase()}. What do you think?</span>`; },
     // one friend now and then pops up at the bottom edge, says something and leaves. Taps go through everything but the friend.
     visit(o) {
       if (!list.length) return; const lines = mix_(o.lines);
@@ -432,6 +434,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 .pod .sc{font-size:30px}
 @keyframes bob{to{transform:translateY(-8px)}}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.box{max-height:calc(100% - 16px);overflow-y:auto}
+@media (max-height:480px){.box{padding:10px 22px}.box h2{font-size:26px;margin:0}.box p{margin:2px 0 6px;font-size:17px}.pods{margin:24px 0 4px}.pod img{width:60px;height:60px}.pod .crown{top:-26px;font-size:30px}.pod .sc{font-size:24px;line-height:1.1}.box .big{font-size:19px;padding:9px 20px}}
 .big{font-size:22px;font-weight:900;padding:12px 26px;border-radius:99px;color:#fff;background:#2f9e57;box-shadow:0 5px 0 #1d6b3a}
 .big.alt{background:#6b4cff;box-shadow:0 5px 0 #43309e}
 .big.gray{background:#8a8a9a;box-shadow:0 5px 0 #5a5a6a}
@@ -1061,13 +1065,14 @@ function startParty() {
   startGame(list[0]);
 }
 function startGame(id) {
-  game = G[id]; scene = 'intro'; CONF = []; ready = [false, false]; cd = 0; FX = [[], []];
+  window.fgMusic && fgMusic(1); game = G[id]; scene = 'intro'; CONF = []; ready = [false, false]; cd = 0; FX = [[], []];
   show(null); say(game.say);
 }
-function begin() { scene = 'play'; gtime = 0; post = 0; game.start(); SFX.go(); }
+function begin() { scene = 'play'; window.fgMusic && fgMusic(game === G.freeze || game === G.copy ? 0 : 1);   // these two have music of their own
+  gtime = 0; post = 0; game.start(); SFX.go(); }
 
 function finish() {
-  scene = 'result'; const r = game.result(); SAVE.played++; save();
+  window.fgMusic && fgMusic(1); scene = 'result'; const r = game.result(); SAVE.played++; save();
   prStars(r.coop ? (r.ok ? 2 : 1) : 1);
   let crown = [false, false], title, sub = '';
   if (r.coop) {

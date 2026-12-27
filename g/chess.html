@@ -53,6 +53,8 @@
   SP.getItem = function (k) { const v = g0.call(this, pre + k); return !CFG.snd || !FG || v === null ? v : k === 'toyBoxMute' ? '0' : k === 'tankSound' ? 'on' : unmute(v).replace(/"snd":0(?=[,}])/, '"snd":1'); };
   SP.setItem = function (k, v) { return s0.call(this, pre + k, v); };
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
+  // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
+  window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
   // ---- voice and sound: same voice as the page, and quiet when the page is quiet ----
   const quiet = () => { if (document.hidden) return true; try { return !!FG && !FG.sound; } catch (e) { return false; } };   // also while the tab is in the background, or its music would play on
   if (window.speechSynthesis) {
@@ -208,7 +210,7 @@
     put(el, n, o) { if (!el) return; const old = el.nextElementSibling; if (old && old.classList.contains('crewRow')) old.remove(); el.insertAdjacentHTML('afterend', CREW.row(n, o)); },
     hi(c, lines) { const l = lines || HI; return l[(said++) % l.length].replace('{n}', c.n).replace('{you}', CREW.me ? ', ' + CREW.me : ''); },
     // a friend's own idea next to a question. It is a real guess, so it can be wrong.
-    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${tidy(o.label).toLowerCase()}. What do you think?</span>`; },
+    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${String(o.label).replace(/[<>&"'`\\]/g, '').trim().slice(0, 60).toLowerCase()}. What do you think?</span>`; },
     // one friend now and then pops up at the bottom edge, says something and leaves. Taps go through everything but the friend.
     visit(o) {
       if (!list.length) return; const lines = mix_(o.lines);
@@ -292,7 +294,7 @@ h2{font-size:clamp(26px,5vw,40px);margin:4px 0 10px;color:#fff3c4;text-shadow:0 
 .go.alt{background:#2f7fff;box-shadow:0 6px 0 #1d4fa6}
 /* ---- play screen ---- */
 #play{padding:0;flex-direction:row;align-items:stretch;overflow:hidden}
-#boardWrap{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+#boardWrap{flex:1;min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
 #board{display:block;touch-action:none}
 #side{width:300px;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) 6px}
 #bar{display:flex;gap:8px;justify-content:flex-end}
@@ -304,6 +306,7 @@ h2{font-size:clamp(26px,5vw,40px);margin:4px 0 10px;color:#fff3c4;text-shadow:0 
 #msg img{width:58px;height:58px;image-rendering:pixelated;flex:none}
 #msgT{font-size:18px;font-weight:600}
 #msgT b{font-weight:800}
+@media (max-height:480px) and (orientation:landscape){#msg{min-height:0;flex:none}#msg img{width:40px;height:40px}#msgT{font-size:15px;line-height:1.25}}
 .bench{min-height:40px;background:rgba(0,0,0,.18);border-radius:14px;padding:3px 6px;display:flex;flex-wrap:wrap;align-items:center;gap:0}
 .bench img{width:30px;height:30px;image-rendering:pixelated}
 .bench span{color:#d9f0dc;font-size:14px;margin-right:6px;font-weight:600}
@@ -318,6 +321,7 @@ h2{font-size:clamp(26px,5vw,40px);margin:4px 0 10px;color:#fff3c4;text-shadow:0 
   #benches{display:flex;gap:6px}#benches .bench{flex:1}
 }
 #benches{display:flex;flex-direction:column;gap:6px}
+@media (max-aspect-ratio:1/1){#benches{flex-direction:row}#benches .bench{min-width:0}}
 /* overlays */
 .ov{position:fixed;inset:0;background:rgba(10,20,15,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .ov.on{display:flex}
@@ -1157,6 +1161,7 @@ function resize() {
   cv.width = Math.round(SQ * G.s.W * DPR); cv.height = Math.round(SQ * G.s.H * DPR);
 }
 window.addEventListener('resize', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(document.getElementById('boardWrap'));   // the message above the board grows and shrinks
 function sqXY(i) { return [(i % G.s.W) * SQ, ((i / G.s.W) | 0) * SQ]; }
 var downSq = -1;
 cv.addEventListener('pointerdown', function (e) {

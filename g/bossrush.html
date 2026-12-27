@@ -53,6 +53,8 @@
   SP.getItem = function (k) { const v = g0.call(this, pre + k); return !CFG.snd || !FG || v === null ? v : k === 'toyBoxMute' ? '0' : k === 'tankSound' ? 'on' : unmute(v).replace(/"snd":0(?=[,}])/, '"snd":1'); };
   SP.setItem = function (k, v) { return s0.call(this, pre + k, v); };
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
+  // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
+  window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
   // ---- voice and sound: same voice as the page, and quiet when the page is quiet ----
   const quiet = () => { if (document.hidden) return true; try { return !!FG && !FG.sound; } catch (e) { return false; } };   // also while the tab is in the background, or its music would play on
   if (window.speechSynthesis) {
@@ -208,7 +210,7 @@
     put(el, n, o) { if (!el) return; const old = el.nextElementSibling; if (old && old.classList.contains('crewRow')) old.remove(); el.insertAdjacentHTML('afterend', CREW.row(n, o)); },
     hi(c, lines) { const l = lines || HI; return l[(said++) % l.length].replace('{n}', c.n).replace('{you}', CREW.me ? ', ' + CREW.me : ''); },
     // a friend's own idea next to a question. It is a real guess, so it can be wrong.
-    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${tidy(o.label).toLowerCase()}. What do you think?</span>`; },
+    guess(opts) { const c = CREW.next(); if (!c || !opts || !opts.length) return ''; const o = opts[Math.random() * opts.length | 0]; return `<span class="crewAsk"><img alt="" src="${CREW.pic(c, 3)}">${c.n} guesses: ${String(o.label).replace(/[<>&"'`\\]/g, '').trim().slice(0, 60).toLowerCase()}. What do you think?</span>`; },
     // one friend now and then pops up at the bottom edge, says something and leaves. Taps go through everything but the friend.
     visit(o) {
       if (!list.length) return; const lines = mix_(o.lines);
@@ -2599,14 +2601,15 @@ function drawOops() {
 }
 function drawDone() {
   cx.drawImage(BG, 0, 0, W, H); cx.fillStyle = 'rgba(10,5,20,0.5)'; cx.fillRect(0, 0, W, H);
-  outlined(run.practice ? 'You won!' : 'BOSS RUSH COMPLETE!', W / 2, 90, run.practice ? 64 : 52, '#ffcf3f');
+  const many = run.order.length > 5;   // two rows, so long names have room
+  outlined(run.practice ? 'You won!' : 'BOSS RUSH COMPLETE!', W / 2, many ? 60 : 90, run.practice ? 64 : 52, '#ffcf3f');
   drawJoin();
-  run.order.forEach((bi, i) => { const b = BOSSES[bi], hits = run.hits[i] || 0, st = hits === 0 ? 3 : hits <= 2 ? 2 : 1, x = W / 2 + (i - (run.order.length - 1) / 2) * Math.min(260, 900 / run.order.length);
-    outlined(b.name, x, 160, run.order.length > 3 ? 16 : 22, '#fff'); outlined('⭐'.repeat(st) + '☆'.repeat(3 - st), x, 200, run.order.length > 3 ? 22 : 30, '#ffcf3f'); outlined(hits === 0 ? 'no hits!' : hits + (hits === 1 ? ' hit' : ' hits'), x, 230, 18, '#ffd6f0'); });
+  run.order.forEach((bi, i) => { const b = BOSSES[bi], hits = run.hits[i] || 0, st = hits === 0 ? 3 : hits <= 2 ? 2 : 1, x = many ? W / 2 + (i % 5 - 2) * 180 : W / 2 + (i - (run.order.length - 1) / 2) * Math.min(260, 900 / run.order.length), y = many ? (i < 5 ? 98 : 182) : 160, d = many ? 30 : 40;
+    outlined(b.name, x, y, run.order.length > 3 ? 16 : 22, '#fff'); outlined('⭐'.repeat(st) + '☆'.repeat(3 - st), x, y + d, run.order.length > 3 ? 22 : 30, '#ffcf3f'); outlined(hits === 0 ? 'no hits!' : hits + (hits === 1 ? ' hit' : ' hits'), x, y + d + (many ? 24 : 30), 18, '#ffd6f0'); });
   CREW.some(4, run.order[0]).forEach((c, i) => CREW.draw(cx, c, [95, 195, 765, 865][i], 440, 128, { up: 1 }));
   const jump = Math.abs(Math.sin(T * 6)) * 30;
   drawTank(W / 2 - 80, 400 - jump, 1, 2); if (SAVE.two) drawIcy(W / 2 - 200, 400 - Math.abs(Math.sin(T * 6 + 1)) * 30, 1, 2); spr(IMG.aliya, 7 + Math.floor(T * 4) % 2, W / 2 + 80, 400, 2, false, 62);
-  if (!run.practice) outlined(`Time ${fmt(run.time)}` + (run.newBest ? '   NEW BEST!' : `   Best ${fmt(SAVE.best6[BK()])}`), W / 2, 290, 26, '#fff');
+  if (!run.practice) outlined(`Time ${fmt(run.time)}` + (run.newBest ? '   NEW BEST!' : `   Best ${fmt(SAVE.best6[BK()])}`), W / 2, many ? 268 : 290, 26, '#fff');
   for (let i = 0; i < 3; i++) if (Math.random() < 0.3) spark(Math.random() * W, Math.random() * 200, ['#ffcf3f', '#ff7bd5', '#7bd5ff'][i], 120);
   for (const p of parts) { p.life -= 1 / 60; p.x += p.vx / 60; p.y += p.vy / 60; p.vy += 10; cx.fillStyle = p.col; cx.fillRect(p.x, p.y, p.sz, p.sz); } parts = parts.filter(p => p.life > 0);
   BTNS = []; if (sceneT > 1) button('menu', W / 2 - 120, 450, 240, 62, 'Menu', '#ffcf3f', 28);
