@@ -474,7 +474,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 @media (max-height:480px){.step{width:46px;height:46px;bottom:12px;font-size:18px}}
 .parts{display:flex;gap:10px;margin:4px 0 12px}.parts button{flex:1 1 0;min-width:0;padding:8px 4px 10px;border-radius:18px;background:#eef5f1;border:3px solid #cfdcd5;font-size:18px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:6px}#card .parts canvas{width:96px;height:84px;max-width:100%}#card .parts .yes{background:#dff3e4;border-color:#2b7a4b;color:inherit}
 .gpic{width:220px!important;height:170px!important}#card .ask{gap:12px}#card .ask button{flex:1;min-height:84px;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.ask i{font-style:normal;font-size:30px;line-height:1.1}#card .ask #cyes{background:#2b7a4b;color:#fff}
-@media (max-height:480px){.gpic{width:150px!important;height:116px!important}#card .ask button{min-height:60px;flex-direction:row;gap:8px;font-size:17px}.ask i{font-size:22px}}
+@media (max-height:480px){#card h2{text-align:center}.parts button{padding:6px 4px}.gpic{width:150px!important;height:116px!important}#card .ask button{min-height:60px;flex-direction:row;gap:8px;font-size:17px}.ask i{font-size:22px}}
 /* the minimap in the corner, and the big map it opens */
 #mmap{position:absolute;right:8px;top:8px;z-index:1;width:104px;padding:0;border-radius:10px;background:none;box-shadow:0 3px 0 rgba(0,0,0,.3);line-height:0}
 #mmap.left{right:auto;left:8px}#mmap canvas,#bigmap canvas{width:100%;display:block;border-radius:10px}
@@ -1628,8 +1628,8 @@ let doll = false, cells = {}, deco = false; // deco: the player was decorating, 
 const gameOf = q => { const it = ITEM[q[0]]; return it && it.game && opens(it.game) ? it.game : null; };
 // the one toy of each destination that shows on the map with a gold dot: its first game that is out somewhere. The others stay things to tap.
 const FIXGAMES = ['n:drive', 'm:ride', 'm:brickracer'];
-const isMain = k => { const d = dest(k); if (!d || d.parts.length < 2) return true; const out = q => FIXGAMES.includes(q) || Object.values(place().put).some(l => Array.isArray(l) && l.some(x => ITEM[x[0]] && ITEM[x[0]].game === q)), m = d.parts.find(p => out(p.k)); return !m || m.k === k; };
-const mainGames = s => roomGames(s).filter(o => isMain(o.k));
+const isMain = k => { const d = dest(k); if (!d || d.parts.length < 2) return true; const out = q => FIXGAMES.includes(q) || Object.values(place().put).some(l => Array.isArray(l) && l.some(x => ITEM[x[0]] && ITEM[x[0]].game === q)), m = d.toy && out(d.toy) ? d.toy : (d.parts.find(p => out(p.k)) || {}).k; return !m || m === k; };
+const mainGames = s => { const l = roomGames(s), m = l.filter(o => isMain(o.k)); return m.length ? m : l.slice(0, 1); }; // no room is left without a game
 const roomGames = s => { const l = [], fixed = s === 'garage' ? [['n:drive', 'car'], ['m:ride', 'bike'], ['m:brickracer', 'brick']] : []; fixed.forEach(([k, id]) => { if (opens(k)) l.push({ k, id }); }); (place().put[s] || []).forEach(q => { const k = gameOf(q); if (k) l.push({ k, id: q[0] + q[1] + q[2], q }); }); return l; };
 const THING = {}; ITEMS.forEach(q => { const it = ITEM[q[0]]; if (it.game) THING[it.game] = it; });
 // draws the thing that opens game k, standing on y, in a square of the given size
