@@ -403,10 +403,11 @@ input{-webkit-user-select:text;user-select:text}
 #dctl #ddrift{grid-column:1/-1;height:var(--sh);border-radius:28px;background:#c2257f;font-size:clamp(21px,3.8vmin,32px)}#dctl #dbrake2{background:#c62828}
 #dctl .ab.on{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35);filter:brightness(1.2)}#dctl .ab i{display:none;font-style:normal;font-size:.62em}#dctl.keys .ab i{display:block}
 #djoke{position:absolute;z-index:3;display:none;align-items:center;gap:10px;box-sizing:border-box;min-height:76px;padding:6px 16px 6px 8px;border:0;border-radius:20px;background:rgba(255,253,246,.96);color:#2b2320;box-shadow:0 3px 12px rgba(0,0,0,.28);text-align:left;font:600 18px/1.25 Fredoka,sans-serif;touch-action:manipulation}#djoke.on{display:flex}#djoke svg{flex:none;width:62px;height:62px}#djoke b{display:block;font-size:13px;color:#9a3b1f}#djoke em{display:block;font-style:normal;color:#0c6b3c}#djoke .mo{display:none}#djoke.talk .mo{display:inline;animation:djm .26s steps(1) infinite}#djoke.ha svg{animation:djh .3s ease-in-out 4}@keyframes djm{50%{opacity:0}}@keyframes djh{50%{transform:translateY(-4px) rotate(-5deg)}}@media (max-width:480px){#djoke{font-size:16px}#djoke svg{width:52px;height:52px}}@media (prefers-reduced-motion:reduce){#djoke svg,#djoke .mo{animation:none!important}}
-#dmode{position:absolute;top:8px;right:8px;z-index:2;min-height:44px;padding:6px 14px;border-radius:22px;background:rgba(255,255,255,.88);color:#33414b;font-size:15px;font-weight:700;touch-action:manipulation}#dmode.on{background:var(--gold);color:#33280a}
+#gpz{position:absolute;top:8px;right:max(8px,env(safe-area-inset-right));z-index:5;width:48px;height:44px;padding:0;border-radius:22px;background:rgba(255,255,255,.92);color:#33414b;display:none;touch-action:manipulation}#gpz.on{display:block}#gpause{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(20,40,32,.62);touch-action:manipulation}#gpause.on{display:flex}#gpause>div{background:#fff;color:#1f2a36;border-radius:26px;padding:18px 22px 22px;width:min(330px,100%);max-height:100%;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;text-align:center}#gpause b{font-size:30px}#gpause button{min-height:50px;border-radius:16px;font-size:21px;font-weight:600;background:#e9edf3;color:#1f2a36}#gpause #gpgo{background:var(--gold)}#gpause button:focus-visible{outline:4px solid #2468b0;outline-offset:2px}
+#dmode{position:absolute;top:8px;right:66px;z-index:2;min-height:44px;padding:6px 14px;border-radius:22px;background:rgba(255,255,255,.88);color:#33414b;font-size:15px;font-weight:700;touch-action:manipulation}#dmode.on{background:var(--gold);color:#33280a}
 .ctlq{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ctlq p{grid-column:1/-1;margin:4px 0 0;font-weight:700;text-align:center;font-size:18px}.ctlq button{background:#f4f8f6;border:3px solid #cfdcd5;border-radius:18px;padding:10px 8px;color:var(--ink);font-size:18px;min-height:60px}.ctlq button small{display:block;font-size:14px}.ctlq button.on{border-color:var(--gold);background:#fff8e1}
 @media (max-height:480px){#dwrap{--sh:74px!important}#dctl .ab{height:52px}#dctl.adv .tools{flex-direction:row}}
-@media (max-width:359px){#dmode{padding:4px 9px;font-size:13px}}
+@media (max-width:359px),(min-width:600px) and (max-width:760px){#dmode span{display:none}#dmode{font-size:20px}}
 .dbtn.horn{width:clamp(56px,11vmin,78px);height:clamp(56px,11vmin,78px);background:var(--gold)}
 .mcards{min-height:52px}
 .dbtn{width:clamp(66px,13vmin,92px);height:clamp(66px,13vmin,92px);border-radius:50%;background:rgba(255,255,255,.92);color:var(--pine);font-size:30px;box-shadow:0 6px 0 rgba(0,0,0,.28)}
@@ -631,7 +632,7 @@ img.av{object-fit:cover!important;object-position:0 50%;aspect-ratio:1;image-ren
     <section class="screen" id="drive">
       <div id="dhud"><div id="dseats"></div><div class="bar"><i id="dbar"></i></div><span id="dwx"></span><span id="dstar">⭐ 0</span></div>
       <div id="dwrap"><canvas id="dcv" aria-label="Driving game"></canvas><div id="dmap"></div><div id="dquiz"></div><button type="button" id="djoke" aria-label="Dad joke. Tap to close it."></button>
-        <div id="dctl"><div id="dsteer" role="img" aria-label="Steering pad. Slide it left or right."><svg viewBox="0 0 24 24"><path d="M16 4L7 12l9 8z" fill="#fff"/></svg><i></i><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8z" fill="#fff"/></svg></div><div id="dwheel" role="img" aria-label="Steering wheel. Slide it left or right."><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="16"/><g stroke="#3b2a20" stroke-width="11" stroke-linecap="round"><path d="M50 50H11M50 50H89M50 50V89"/></g><circle cx="50" cy="50" r="41" fill="none" stroke="#3b2a20" stroke-width="12"/><path d="M41.500 9.900A41 41 0 0 1 58.500 9.900" fill="none" stroke="#f2b01e" stroke-width="12"/><circle cx="50" cy="50" r="15" fill="#c62828" stroke="#fff" stroke-width="2.500"/><path d="M50 40l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800-6.100-3.400-6.100 3.400 1.400-6.800-5.100-4.700 6.900-.8z" fill="#ffe08a"/></svg></div><div class="rcol"><div class="tools"><button class="dbtn auto" id="dauto" aria-label="Self-driving">🤖<small>AUTO</small></button><button class="dbtn horn" id="dhorn" aria-label="Honk the horn">📣<small>SPACE</small></button></div><div class="peds"><button class="ped" id="dbrake" aria-label="Stop pedal">Stop<i>↓</i></button></div><div id="dadv" aria-label="Stop and drift buttons"><button class="ab" id="dbrake2" tabindex="-1">Stop<i>↓</i></button><button class="ab" id="ddrift" tabindex="-1">DRIFT<i>X</i></button></div></div></div><button id="dmode" aria-pressed="false">🏁 Advanced</button>
+        <div id="dctl"><div id="dsteer" role="img" aria-label="Steering pad. Slide it left or right."><svg viewBox="0 0 24 24"><path d="M16 4L7 12l9 8z" fill="#fff"/></svg><i></i><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8z" fill="#fff"/></svg></div><div id="dwheel" role="img" aria-label="Steering wheel. Slide it left or right."><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="16"/><g stroke="#3b2a20" stroke-width="11" stroke-linecap="round"><path d="M50 50H11M50 50H89M50 50V89"/></g><circle cx="50" cy="50" r="41" fill="none" stroke="#3b2a20" stroke-width="12"/><path d="M41.500 9.900A41 41 0 0 1 58.500 9.900" fill="none" stroke="#f2b01e" stroke-width="12"/><circle cx="50" cy="50" r="15" fill="#c62828" stroke="#fff" stroke-width="2.500"/><path d="M50 40l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800-6.100-3.400-6.100 3.400 1.400-6.800-5.100-4.700 6.900-.8z" fill="#ffe08a"/></svg></div><div class="rcol"><div class="tools"><button class="dbtn auto" id="dauto" aria-label="Self-driving">🤖<small>AUTO</small></button><button class="dbtn horn" id="dhorn" aria-label="Honk the horn">📣<small>H</small></button></div><div class="peds"><button class="ped" id="dbrake" aria-label="Stop pedal">Stop<i>↓</i></button></div><div id="dadv" aria-label="Stop and drift buttons"><button class="ab" id="dbrake2" tabindex="-1">Stop<i>↓</i></button><button class="ab" id="ddrift" tabindex="-1">DRIFT<i>SPACE</i></button></div></div></div><button id="dmode" aria-pressed="false" aria-label="Advanced controls">🏁<span> Advanced</span></button>
       </div>
     </section>
 
@@ -655,7 +656,7 @@ img.av{object-fit:cover!important;object-position:0 50%;aspect-ratio:1;image-ren
   </div>
 </div>
 
-<script src="gift.js?v=24380d19b6"></script>
+<script src="gift.js?v=c560ec1e78"></script>
 <script>
 // A function, not a bare { } block: Safari 16 and older can't see a block's own const/let from its functions.
 (() => {
@@ -910,27 +911,45 @@ const BGM = (() => {
 /* music.js */
 // The music of the games: one track for each part (games/music/, recorded as g/music/<id>.mp3). Put into index.html by more/music_put.py, so edit it here.
 // It stops when the house or the list is on, follows the page's sound button and the music button (same choice as the house music), and steps back while a voice talks.
-// A game can change it with fgMusic(0 to 1), from more/kit.js: 0 = silent while the game plays its own tune. Donut Drift and Melody's Band have no track here.
+// A game can change it with fgMusic(0 to 1), from more/kit.js: 0 = silent while the game plays its own tune. The racers and Melody's Band have no track here.
+// The lively version: g/music/<id>.hot.mp3 holds what is added for combos and high scores, and plays on top in step with the tune. Games ask for it with fgMood (kit.js); cheer.js does it for every combo.
+// mood = 0 calm to 1 as good as it gets. up(w) adds to it, least(v) lifts it to v, both keep it for a few seconds; then it cools down by itself. oops() is for a mistake.
 const GMUS = window.GMUS = (() => {
-  const TRACKS = {"cookies":[43.52,0.8,"2be368c5"],"bakery":[46.4,0.75,"27f04e02"],"ginger":[47.36,0.8,"1aa70db6"],"tree":[51.2,0.85,"6286e4ae"],"ornaments":[43.52,0.8,"668a70cd"],"art":[48.64,0.75,"906c66ba"],"monsters":[52.8,0.85,"97755394"],"town":[51.84,0.75,"957baad8"],"toybox":[48.64,0.65,"b76079fd"],"seek":[42.24,0.8,"a7377f33"],"story":[56.32,0.5,"41c01bc7"],"rescue":[44.8,0.75,"7146ac68"],"adventure":[53.76,0.75,"8519f8af"],"ocean":[48.64,0.85,"60e34ce4"],"aquarium":[47.36,0.75,"3fdf2a1c"],"space":[53.76,0.75,"314084a6"],"farm":[51.84,0.7,"efb91ddf"],"dino":[51.2,0.85,"0a28e1c1"],"cards":[52.8,0.7,"49519d19"],"chess":[49.92,0.6,"762ea23b"],"potty":[46.4,0.7,"5a92fe5f"],"bandits":[51.84,0.65,"4693536b"],"robot":[49.6,0.65,"4bae521d"],"detective":[51.2,0.7,"a093b005"],"science":[46.4,0.7,"a906c277"],"drive":[48.0,0.7,"df77380d"],"brickracer":[49.28,1,"5e98064f"],"drawtrack":[41.47197,0.85,"00968807"],"pickle":[40.95998,0.75,"a611cd03"],"ride":[49.6,0.75,"1ba22d32"],"tank":[49.92,0.85,"f758889b"],"bossrush":[44.8,1,"36def78d"],"tactics":[42.24,0.7,"b3aa7386"],"catch":[45.31197,0.75,"228f659a"],"party":[47.61605,0.75,"794de3b4"],"fort":[51.84,0.7,"517946a4"]};   // id: [seconds, loudness, file version]
+  const TRACKS = {"cookies":[43.52,0.8,"bed49ef1",0.68,"711fb9d5"],"bakery":[46.4,0.75,"6a25bedc",0.58,"510b13c0"],"ginger":[47.36,0.8,"fbb53eda",0.74,"72583ffc"],"tree":[51.2,0.85,"15ae5d02",0.64,"5df069eb"],"ornaments":[43.52,0.8,"7452032b",0.68,"74c058de"],"art":[48.64,0.75,"86fbf446",0.76,"18809891"],"monsters":[52.8,0.85,"6dbd3f40",0.66,"ed9a326f"],"town":[51.84,0.75,"cc8202c1",0.54,"cf2cba26"],"toybox":[48.64,0.65,"82a2cfc7",0.76,"c976c75b"],"seek":[42.24,0.8,"3010e499",0.66,"1ae6e12c"],"story":[56.32,0.5,"52ac6941",0.88,"d64b6553"],"rescue":[44.8,0.75,"f1e79ef2",0.7,"b5d039c6"],"adventure":[53.76,0.75,"42d69381",0.56,"7146fa18"],"ocean":[48.64,0.85,"a84b7d61",0.76,"d5c1605e"],"aquarium":[47.36,0.75,"3b013649",0.74,"b787d4e5"],"space":[53.76,0.75,"c854c4ad",0.56,"cff2fbc0"],"farm":[51.84,0.7,"55fe13c0",0.54,"93ec4dd4"],"dino":[51.2,0.85,"e5d7f223",0.64,"410f4b59"],"cards":[52.8,0.7,"a4ee8244",0.66,"8f80b4b8"],"chess":[49.92,0.6,"09607546",0.78,"63aafabe"],"potty":[46.4,0.7,"b0344ffb",0.58,"4e089a6a"],"bandits":[51.84,0.65,"3f971f71",0.54,"b8ad4a92"],"robot":[49.6,0.65,"c864fda0",0.62,"8d8d6fee"],"detective":[51.2,0.7,"a4c39ecb",0.8,"5c678995"],"science":[46.4,0.7,"235b607f",0.58,"6b0f692e"],"drive":[48.0,0.7,"983280a6",0.5,"8817d58f"],"brickracer":[49.28,1,"452dd174",0.44,"7f59f0fa"],"drawtrack":[41.47197,0.85,"00a4beec",0.432,"94bb18dd"],"pickle":[40.95998,0.75,"7fa5dc20",0.512,"896358bb"],"ride":[49.6,0.75,"0bb0ed2e",0.62,"0d229d48"],"tank":[49.92,0.85,"f3e55f5a",0.52,"b1c66983"],"bossrush":[44.8,1,"6990ad95",0.4,"0b713f21"],"tactics":[42.24,0.7,"e4ac9a69",0.66,"cf2b0feb"],"catch":[45.31197,0.75,"f47000f0",0.472,"d4d3aa38"],"party":[47.61605,0.75,"a9e88452",0.496,"559a1463"],"fort":[51.84,0.7,"2729fd3f",0.54,"d72eddb9"]};   // id: [seconds, loudness, file version, seconds a beat, version of the lively file]
   const OWN = { story: 'rescue' }, BASE = 0.3, TALK = 0.2, PAD = 0.25;   // Animal Rescue is "story" on this page, which is also the Storybook's id
   let key = null, id = null, level = 1, out = null, src = null, vol = -1, loading = null, heard = null, buf = null, bufId = null;
+  let mood = 0, moodTo = 0, hBuf = null, hId = null, hSrc = null, hOut = null, hVol = -1, hLoad = null, t0 = 0;
+  // Browsers keep sound off until the first tap or key. Without this only a button that beeps made the sound engine, so the music waited for one; now any touch will do, and where a browser allows it the music starts by itself.
+  // iPhones and iPads get theirs inside the first tap, which is the moment they trust.
+  const IOS = !!window.GestureEvent && navigator.maxTouchPoints > 0, make = () => { if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} };
   const now = () => { const h = window.FGmini && FGmini.here; if (!h) return null; const n = h.slice(2), t = h[0] === 'n' && OWN[n] || n; return TRACKS[t] ? t : null; };
   const frame = () => document.querySelector('#mini.on iframe');
   const talking = () => { try { if (speechSynthesis.speaking) return true; const f = frame(); return !!(f && f.contentWindow.speechSynthesis.speaking); } catch (e) { return false; } };
-  const wake = () => { if (id && AC && AC.state !== 'running' && AC.state !== 'closed' && !document.hidden) try { const p = AC.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  const wake = () => { make(); if ( AC && AC.state !== 'running' && AC.state !== 'closed' && !document.hidden) try { const p = AC.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
   const fade = (g, v, s) => { const t = AC.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(v, t, s); };
-  function stop() { if (!src) return; const s = src, o = out; src = out = null; vol = -1; try { fade(o.gain, 0, 0.1); s.stop(AC.currentTime + 0.6); } catch (e) {} }
+  function hStop() { if (!hSrc) return; const s = hSrc, o = hOut; hSrc = hOut = null; hVol = -1; try { fade(o.gain, 0, 0.1); s.stop(AC.currentTime + 0.6); } catch (e) {} }
+  function stop() { hStop(); if (!src) return; const s = src, o = out; src = out = null; vol = -1; try { fade(o.gain, 0, 0.1); s.stop(AC.currentTime + 0.6); } catch (e) {} }
   // the older Safari only knows decodeAudioData with functions, not as a promise
   const load = n => { loading = n; fetch('g/music/' + n + '.mp3?m=' + TRACKS[n][2]).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((y, x) => AC.decodeAudioData(b, y, x)))
     .then(b => { if (loading === n) loading = null; if (id === n) { buf = b; bufId = n; } }, () => { setTimeout(() => { if (loading === n) loading = null; }, 8000); }); };   // no network: the game goes on without music, and this asks again a little later
+  const loadHot = n => { hLoad = n; const done = () => { if (hLoad === n) hLoad = null; }; fetch('g/music/' + n + '.hot.mp3?m=' + TRACKS[n][4]).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((y, x) => AC.decodeAudioData(b, y, x)))
+    .then(b => { done(); if (id === n) { hBuf = b; hId = n; } }, () => setTimeout(done, 8000)); };
+  function hot(base) {   // the lively layer: fetched the first time a game asks for it, comes in on a beat, leaves slowly
+    if (performance.now() > moodTo && mood) mood = Math.max(0, mood - 0.035);
+    const want = Math.max(0, Math.min(1, (mood - 0.25) / 0.5)); if (mood > 0.12 && hId !== id && hLoad !== id) loadHot(id); if (hId !== id || !src) return;
+    const T = TRACKS[id], now = AC.currentTime;
+    if (!hSrc) { if (!want) return; hOut = AC.createGain(); hOut.gain.value = 0; hOut.connect(AC.destination); hSrc = AC.createBufferSource(); hSrc.buffer = hBuf; hSrc.loop = true; hSrc.loopStart = 0.12; hSrc.loopEnd = 0.12 + T[0]; hSrc.connect(hOut);
+      const at = now + 0.06; hSrc.start(at, 0.12 + (at - t0 + PAD - 0.12) % T[0]); hVol = 0; }
+    const v = base * want; if (Math.abs(v - hVol) < 0.004 && (v || !hVol)) return; const g = hOut.gain, on = v > hVol, at = on && hVol < 0.01 ? t0 + Math.ceil((now + 0.05 - t0) / T[3]) * T[3] : now; g.cancelScheduledValues(now); g.setTargetAtTime(v, at, on ? 0.12 : 0.5); hVol = v;
+  }
   function start() {
     out = AC.createGain(); out.gain.value = 0; out.connect(AC.destination); src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
-    src.loopStart = 0.12; src.loopEnd = 0.12 + TRACKS[id][0]; src.connect(out); src.start(0, PAD); vol = 0;
+    src.loopStart = 0.12; src.loopEnd = 0.12 + TRACKS[id][0]; src.connect(out); t0 = AC.currentTime + 0.05; src.start(t0, PAD); vol = 0;
   }
+  const sync = () => { const h = window.FGmini && FGmini.here || null; if (h !== key) { key = h; level = 1; mood = moodTo = 0; } };   // another game: start calm. A game can speak up before look() has noticed it, so its calls come through here too
   function look() {
-    const h = window.FGmini && FGmini.here || null; if (h !== key) { key = h; level = 1; }
-    const n = now(); if (n !== id) { stop(); id = n; if (bufId !== n) buf = bufId = null; }
+    sync();
+    const n = now(); if (n !== id) { stop(); id = n; if (bufId !== n) buf = bufId = null; if (hId !== n) hBuf = hId = null; }
     if (!id) return;
     const f = frame(); if (f && f !== heard) try { if (f.contentDocument.readyState === 'complete') { for (const k of ['touchend', 'pointerup', 'click', 'keydown']) f.contentWindow.addEventListener(k, wake, true); heard = f; } } catch (e) {}   // a tap inside the game has to wake the sound too
     if (!AC || !BGM.want || !sound) { stop(); return; }
@@ -938,11 +957,14 @@ const GMUS = window.GMUS = (() => {
     if (!src) { if (AC.state !== 'running' || document.hidden) return; start(); }
     const v = document.hidden ? 0 : BASE * TRACKS[id][1] * level * (talking() ? TALK : 1);
     if (v !== vol) { fade(out.gain, v, v < vol ? 0.09 : 0.45); vol = v; }
+    hot(v);
   }
   document.addEventListener('visibilitychange', look); $('spk').addEventListener('click', () => setTimeout(look, 0)); $('bgm').addEventListener('click', look);
   for (const k of ['touchend', 'pointerup', 'click', 'keydown']) window.addEventListener(k, wake, true);
+  window.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') wake(); }, true); if (!IOS) make();
   setInterval(look, 150);
-  return { get can() { return !!now(); }, set level(v) { key = window.FGmini && FGmini.here || null; level = Math.max(0, Math.min(1, +v || 0)); }, get state() { return { id, vol, level, home: BGM.on, playing: !!src, loaded: bufId, ac: AC && AC.state }; } };
+  return { get can() { return !!now(); }, set level(v) { sync(); level = Math.max(0, Math.min(1, +v || 0)); },
+    up(w, secs) { sync(); mood = Math.min(1, (performance.now() > moodTo + 6000 ? 0 : mood) + w); moodTo = Math.max(moodTo, performance.now() + (secs || 6) * 1000); }, least(v, secs) { sync(); if (v < mood && performance.now() < moodTo) return; mood = Math.max(mood, v); moodTo = performance.now() + (secs || 3) * 1000; }, oops() { sync(); mood *= 0.25; moodTo = 0; }, get state() { return { id, mood: +mood.toFixed(2), hot: Math.max(0, hVol), hotLoaded: hId, vol, level, home: BGM.on, playing: !!src, loaded: bufId, ac: AC && AC.state }; } };
 })();
 /* end of music.js */
 function tune(notes) { notes.forEach((f, i) => setTimeout(() => beep(f, 0.18, 'triangle'), i * 140)); }
@@ -1413,7 +1435,27 @@ const sharp = (w, h) => Math.min(2, devicePixelRatio || 1, Math.max(1, Math.sqrt
 let GEN = 0, current = null;
 const later = (f, ms) => { const g = GEN; setTimeout(() => { if (g === GEN) f(); }, ms); };
 let stopGame = () => {};
-function stopAll() { GEN++; stopGame(); stopGame = () => {}; dq = null; $('dlg').classList.remove('on'); closePanel(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+// One pause for the action games on this page, the same as in the mini games (more/pause.js). PB.game = { on: element it covers, let, again } while one is being played.
+const PB = { on: false, game: null, box: null, btn: null,
+  start(g) { PB.end(); if (!PB.box) { const b = document.createElement('div'); b.id = 'gpause'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Paused'); b.innerHTML = '<div><b>Paused</b><button id="gpgo">Keep playing</button><button id="gpre">Start over</button><button id="gpout">Leave</button></div>'; const z = document.createElement('button'); z.id = 'gpz'; z.setAttribute('aria-label', 'Pause'); z.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" style="display:block;margin:auto"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>'; PB.box = b; PB.btn = z;
+      z.onclick = () => { z.blur(); PB.show(); }; b.addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; const q = PB.game; PB.hide(); if (k.id === 'gpre') q.again(); if (k.id === 'gpout') { $('back').classList.add('sure'); $('back').click(); } }); }
+    PB.game = g; g.on.append(PB.btn, PB.box); PB.btn.classList.add('on'); PB.box.querySelector('#gpgo').textContent = g.go || 'Keep playing'; PB.box.querySelector('#gpre').style.display = g.again ? '' : 'none'; },
+  end() { PB.hide(); PB.game = null; if (PB.btn) PB.btn.classList.remove('on'); },
+  show() { if (!PB.game || PB.on || $('dlg').classList.contains('on')) return; PB.on = true; PB.game.let(); PB.box.classList.add('on'); if (window.speechSynthesis) speechSynthesis.cancel(); $('gpgo').focus({ preventScroll: true }); },
+  hide() { if (!PB.on) return; PB.on = false; PB.box.classList.remove('on'); if (document.activeElement) document.activeElement.blur(); } };
+window.addEventListener('keydown', e => {
+  if (!PB.game || e.ctrlKey || e.metaKey || e.altKey || $('dlg').classList.contains('on')) return; const p = e.code === 'KeyP' || e.key === 'Escape';
+  if (p) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) PB.on ? PB.hide() : PB.show(); return; } if (!PB.on) return;
+  e.stopImmediatePropagation(); const d = /^Arrow(Down|Right)$|^Key[SD]$/.test(e.code) ? 1 : /^Arrow(Up|Left)$|^Key[WA]$/.test(e.code) ? -1 : 0, l = [...PB.box.querySelectorAll('button')].filter(b => b.offsetParent);
+  if (d) { e.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); } else if (e.code === 'Space' || e.code === 'Enter') { if (e.repeat) e.preventDefault(); else if (!l.includes(document.activeElement)) { e.preventDefault(); l[0].focus(); } }
+}, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) PB.show(); });
+// browsers make no click for a tap while another finger still rests on the screen, so then the lifted finger presses the button itself
+window.addEventListener('touchend', e => {
+  if (!e.touches.length || !e.cancelable || e.defaultPrevented) return; const b = e.target.closest && e.target.closest('#gpz,#gpause button,#back,#dmode,#dauto'); if (!b || b.disabled) return;
+  const t = e.changedTouches[0], r = b.getBoundingClientRect(); e.preventDefault(); if (t.clientX > r.left - 12 && t.clientX < r.right + 12 && t.clientY > r.top - 12 && t.clientY < r.bottom + 12) b.click();
+}, { passive: false });
+function stopAll() { PB.end(); GEN++; stopGame(); stopGame = () => {}; dq = null; $('dlg').classList.remove('on'); closePanel(); if (window.speechSynthesis) speechSynthesis.cancel(); }
 function show(id, title) {
   unsure();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
@@ -1591,7 +1633,7 @@ function startCatch() {
       say(`Yuck! ${nm()} doesn't like ${label(it.e)}!`);
     }
     hud();
-    if (got >= GOAL) { running = false; tune([523, 659, 784]); later(() => ending(stars), 700); }
+    if (got >= GOAL) { PB.end(); running = false; tune([523, 659, 784]); later(() => ending(stars), 700); }
   }
   function draw(dt) {
     x.clearRect(0, 0, W, H);
@@ -1620,6 +1662,7 @@ function startCatch() {
   }
   function frame(now) {
     if (!running && !pops.length) return;
+    if (PB.on) { last = now; requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const ps = P();
     if (kdir) tx = px + kdir * W * 0.14;
@@ -1647,7 +1690,8 @@ function startCatch() {
   requestAnimationFrame(t => { last = t; frame(t); });
   const bad = F.dislikes.length ? ` Watch out for ${label(F.dislikes[0])}!` : '';
   say(`Catch the things ${nm()} loves! Drag ${nm()} left and right.${bad}`);
-  stopGame = () => { running = false; pops = []; ro.disconnect(); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  PB.start({ on: $('catch'), let: () => { kdir = 0; } });
+  stopGame = () => { PB.end(); running = false; pops = []; ro.disconnect(); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
 }
 
 /* ---------- game 2: hide and seek ---------- */
@@ -3523,7 +3567,7 @@ function runSeg(edge) {
   jbox.onclick = () => { if (jk) jk.st = 2; jokeOff(); };
   const busy = () => cop || fire || evOn() || (gate && gate.on && !gate.done) || lights.some(L => L.st === 'yellow');
   function jokeShow() {
-    const [a, b] = JOKES[jk.i], wide = W >= 600, R = Math.max(42, Math.min(70, W * 0.07)), l = wide ? R * 3.1 + 46 : 8, rt = wide ? 132 : 8, w = Math.min(520, W - l - rt);
+    const [a, b] = JOKES[jk.i], wide = W >= 600, R = Math.max(42, Math.min(70, W * 0.07)), l = wide ? R * 3.1 + 46 : 8, rt = wide ? W - $('dmode').offsetLeft + 10 : 8, w = Math.min(520, W - l - rt);
     jbox.style.left = `${wide ? l + (W - l - rt - w) / 2 : (W - w) / 2}px`; jbox.style.width = `${w}px`; jbox.style.top = wide ? '8px' : `${R + 32}px`;
     jbox.innerHTML = `${DADPIC}<span><b>📻 Dad joke</b>${a}${jk.st > 1 ? `<em>${b}</em>` : ''}</span>`; jbox.className = `on talk${jk.st > 1 ? ' ha' : ''}`; jkBot = jbox.offsetTop + jbox.offsetHeight;
   }
@@ -3656,17 +3700,17 @@ function runSeg(edge) {
     while (skids.length > 260 || (skids.length && skids[0] && skids[0][0] < dist - 160) || (skids.length && !skids[0])) skids.shift();
   }
   const kd = e => {
-    if (paused) return;
+    if (paused || PB.on) return;
     if (e.key.startsWith('Arrow')) $('dctl').classList.add('keys');
     const lr = kLR(e);
     if (adv && lr) { e.preventDefault(); aK[lr < 0 ? 'l' : 'r'] = 1; }
-    else if (adv && /^(x|X|Shift)$/.test(e.key)) { e.preventDefault(); aK.x = 1; readAdv(); }
+    else if (adv && /^[xX ]$/.test(e.key)) { e.preventDefault(); aK.x = 1; readAdv(); } // Space drifts, as in the other racing games
     else if (lr) { e.preventDefault(); if (!e.repeat) { step(lr); steerHold = lr; steerT = 0.26; } }
     else if (kStop(e)) { e.preventDefault(); braking = true; ped('dbrake', true); }
     else if (kGo(e)) { e.preventDefault(); } // the car goes by itself; Up only must not scroll the page
     else if (/^[hH ]$/.test(e.key)) { e.preventDefault(); if (!e.repeat) honk(); }
   };
-  const ku = e => { const lr = kLR(e); if (lr) aK[lr < 0 ? 'l' : 'r'] = 0; else if (/^(x|X|Shift)$/.test(e.key)) { aK.x = 0; readAdv(); }
+  const ku = e => { const lr = kLR(e); if (lr) aK[lr < 0 ? 'l' : 'r'] = 0; else if (/^[xX ]$/.test(e.key)) { aK.x = 0; readAdv(); }
     if (kStop(e)) { braking = false; ped('dbrake', false); } else if (kLR(e) === steerHold) steerHold = 0; };
   window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
   let tipT = T.legs === 1 ? 7 : auto() ? 4 : 0;
@@ -3678,6 +3722,7 @@ function runSeg(edge) {
   seatsHud(); hud();
   function frame(now) {
     if (!running) return;
+    if (PB.on) { last = now; requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const [rl, rw] = road(), laneW = rw / 3, s = H / 700, PY = H * 0.72;
     const [pw, ph] = carDims(car, laneW);
@@ -4001,13 +4046,13 @@ function runSeg(edge) {
       const a = Math.PI + Math.min(80, mph) / 80 * Math.PI; x.strokeStyle = '#ff5a3c'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * R * 0.86, cy + Math.sin(a) * R * 0.86); x.stroke();
       x.fillStyle = '#fff'; x.font = `800 ${Math.round(R * 0.42)}px Fredoka, Arial, sans-serif`; x.fillText(mph, cx, cy - R * 0.32); x.font = `600 ${Math.round(R * 0.18)}px Arial, sans-serif`; x.fillText('mph', cx, cy - R * 0.08); }
     x.textBaseline = 'middle';
-    if (tipT > 0) { const tip = adv && !auto() ? (KEYS() ? '← → steer     ↓ stop     Hold X to drift' : 'Hold DRIFT while you steer to slide') : KEYS() ? (auto() ? '🤖 It drives itself! ← → grab bells     Space honk' : '← → steer     ↓ stop     Space honk') : auto() ? '🤖 It drives itself! Steer to grab bells.' : 'Slide the wheel. Hold Stop to brake.', fs = Math.max(15, Math.min(24, W * 0.04)), ty = Math.max(H * 0.25, jkBot && jkBot + fs + 8, H * 0.16 + Math.max(24, laneW * 0.34) * 0.6 + fs + 6); x.globalAlpha = Math.min(1, tipT); x.font = `600 ${fs}px Fredoka, sans-serif`; const tw = x.measureText(tip).width; x.fillStyle = 'rgba(20,28,36,.72)'; rr(x, W / 2 - tw / 2 - 16, ty - fs, tw + 32, fs * 2, fs); x.fill(); x.fillStyle = '#fff'; x.fillText(tip, W / 2, ty); x.globalAlpha = 1; }
+    if (tipT > 0) { const tip = adv && !auto() ? (KEYS() ? '← → steer     ↓ stop     Hold Space to drift     H honk' : 'Hold DRIFT while you steer to slide') : KEYS() ? (auto() ? '🤖 It drives itself! ← → grab bells     Space honk' : '← → steer     ↓ stop     Space honk') : auto() ? '🤖 It drives itself! Steer to grab bells.' : 'Slide the wheel. Hold Stop to brake.', fs = Math.max(15, Math.min(24, W * 0.04)), ty = Math.max(H * 0.25, jkBot && jkBot + fs + 8, H * 0.16 + Math.max(24, laneW * 0.34) * 0.6 + fs + 6); x.globalAlpha = Math.min(1, tipT); x.font = `600 ${fs}px Fredoka, sans-serif`; const tw = x.measureText(tip).width; x.fillStyle = 'rgba(20,28,36,.72)'; rr(x, W / 2 - tw / 2 - 16, ty - fs, tw + 32, fs * 2, fs); x.fill(); x.fillStyle = '#fff'; x.fillText(tip, W / 2, ty); x.globalAlpha = 1; }
     if (msgT > 0 && !(gate && gate.on && !gate.done)) { x.globalAlpha = Math.min(1, msgT); x.font = `700 ${Math.max(24, laneW * 0.34)}px Fredoka, sans-serif`; x.fillStyle = '#fff'; x.strokeStyle = 'rgba(0,0,0,.45)'; x.lineWidth = 6; const my = Math.max(H * 0.16, jkBot && jkBot + Math.max(24, laneW * 0.34) * 0.75); x.strokeText(msg, W / 2, my); x.fillText(msg, W / 2, my); x.globalAlpha = 1; }
   }
   // losing the window mid-press must not leave a button stuck down
   const letGo = () => { braking = false; wEnd(); advEnd(); ped('dbrake', false); };
-  window.addEventListener('blur', letGo);
-  function cleanup() { running = false; jokeOff(); jbox.onclick = null; window.removeEventListener('blur', letGo); ro.disconnect(); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); $('dhorn').onpointerdown = wheel.onpointerdown = null; letGo(); $('dauto').onclick = $('dmode').onclick = null; for (const id of ['dsteer', 'dadv']) $(id).onpointerdown = $(id).onpointermove = $(id).onpointerup = $(id).onpointercancel = $(id).onlostpointercapture = null; save(); }
+  window.addEventListener('blur', letGo); PB.start({ on: $('dwrap'), let: letGo, go: 'Keep driving' });
+  function cleanup() { PB.end(); running = false; jokeOff(); jbox.onclick = null; window.removeEventListener('blur', letGo); ro.disconnect(); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); $('dhorn').onpointerdown = wheel.onpointerdown = null; letGo(); $('dauto').onclick = $('dmode').onclick = null; for (const id of ['dsteer', 'dadv']) $(id).onpointerdown = $(id).onpointermove = $(id).onpointerup = $(id).onpointercancel = $(id).onlostpointercapture = null; save(); }
   function arrive() {
     cleanup(); segStop = () => {};
     if (!land.seen) T.late = see();
@@ -4962,21 +5007,23 @@ window.makeCheer = function (o) {
     clearTimeout(mini.t); mini.t = setTimeout(() => { mini.el.style.opacity = 0; }, ms || stay || 2000);
   }
 
+  const M = () => window.fgMood || window.GMUS, lively = (n, secs) => { const m = M(); if (m && m.least && n > 1) m.least([0, 0, .4, .6, .75][n] || 1, secs); }, dull = () => { const m = M(); if (m && m.oops) m.oops(); };   // the music follows the combo (more/music.js)
+
   return {
     state: of,
     quick(at, a) {
       a = a || {}; const s = of(0), lv = o.level(), now = performance.now(), ms = a.ms === undefined ? [5000, 3500, 2500][lv] : a.ms; if (s.till && now > s.till) s.combo = 0;
-      s.till = ms ? now + ms : 0; s.combo++; s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
+      s.till = ms ? now + ms : 0; s.combo++; lively(s.combo, 6); s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
       const bells = a.id || step ? note(g => (a.id ? pay(g, a.id, 1) : 0) + (step ? pay(g, '#' + s.combo, step) : 0)) : 0; if (bells) o.earn(bells);
       ring(s.combo); sparks(at, big ? 34 : 8); if (big) { fanfare(s.combo); if (a.rain !== false && s.combo >= 5) drop(12, 0, 1); }
       strip(s.combo, step ? LINES[s.combo] + (bells ? '  +' + bells + ' 🔔' : '') : big ? s.combo + ' in a row!' : '', ms); return { bells: bells, combo: s.combo };
     },
-    slip() { lose(of(0), o.level()); if (mini) mini.el.style.opacity = 0; },
+    slip() { lose(of(0), o.level()); dull(); if (mini) mini.el.style.opacity = 0; },
     ask(id, a) { const s = of(a && a.p || 0); s.q = { id: String(id), wrong: 0, t: performance.now(), back: note(g => !!g.miss[id]) }; s.rest = 0; },
     right(at, a) {
       a = a || {}; const p = a.p || 0, n = a.of || 1, s = of(p), q = s.q || { id: 'x', wrong: 0 }, lv = o.level(), first = !q.wrong; let bells = 0, words; s.q = null; s.rest = 0;
       if (!first) { tone(659, 0.05, 0.3, 0.09); sparks(at, 6); if (n > 1) show(p, n, s.combo, pick(LINES.later), 0, 1200); else strip(s.combo, pick(LINES.later), 0, 1200); return { first: false, bells: 0, combo: s.combo }; }
-      s.combo++; s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
+      s.combo++; lively(s.combo, 12); s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
       bells = note(g => pay(g, q.id, q.back ? 1 : 2) + (step ? pay(g, '#' + s.combo, step) : 0)); if (bells) o.earn(bells);
       words = step ? LINES[s.combo] : q.back ? LINES.back[0] : pick(LINES.first);
       ring(s.combo); sparks(at, big ? 24 : 10); if (big) fanfare(s.combo);
@@ -4987,7 +5034,7 @@ window.makeCheer = function (o) {
     },
     wrong(at, a) {
       a = a || {}; const p = a.p || 0, s = of(p), q = s.q || (s.q = { id: 'x', wrong: 0, t: 0 }), lv = o.level(), now = performance.now(), rest = now - q.t < 1000 ? 2600 : 1300;
-      if (!q.wrong++) { lose(s, lv); note(g => { g.miss[q.id] = 1; }); }
+      if (!q.wrong++) { lose(s, lv); dull(); note(g => { g.miss[q.id] = 1; }); }
       q.t = now + rest; s.rest = now + rest; const b = a.box; if (b) { b.style.pointerEvents = 'none'; b.style.opacity = 0.55; clearTimeout(b.ftT); b.ftT = setTimeout(() => { b.style.pointerEvents = ''; b.style.opacity = ''; }, rest); }
       return rest;
     },
@@ -5006,10 +5053,10 @@ const boot = d => { useR(d && d.R ? d.R : load()); openWho(); };
 if (HOT && HOT.ready) HOT.ready(boot); else boot((HOT && HOT.data) || {});
 })();
 </script>
-<script src="games.js?v=24380d19b6" defer></script>
+<script src="games.js?v=c560ec1e78" defer></script>
 <script>
 (function () { // a newer version is out: load it, but never in the middle of a game
-  var V = '24380d19b6', busy = false;
+  var V = 'c560ec1e78', busy = false;
   function calm() { var s = document.querySelector('.screen.on'), k = document.getElementById('task'); return (!s || s.id === 'home' || s.id === 'who') && !(k && k.classList.contains('on')); }
   function house() { var f = document.querySelector('iframe'), k = document.getElementById('task'); return !!f && !(k && k.classList.contains('on')) && /\/place(\.html)?(\?|$)/.test(f.src); } // the house saves with every tap, so coming back to it is a safe moment too
   function look(e) {

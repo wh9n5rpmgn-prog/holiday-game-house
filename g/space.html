@@ -35,7 +35,55 @@
   document.addEventListener('DOMContentLoaded', () => { const f = window.__fgSound; if (f) window.__fgSound = () => { f(); set(false); }; });   // the page's sound button, for a game
 })();
 /* end of loud.js */</script>
-<script>// Added to every mini game inside Friend gift games (build.py puts it first in <head>).
+<script>// The same pause in every action game, and buttons that work while another finger is still down. build.py puts it before kit.js in every mini game.
+// A game takes part by setting window.FGP = { can, again, leave, leaveText }: can() says that play is going on, again() starts over, leave() goes back
+// to the game's own menu. P, Esc and the game's ❚❚ button (window.fgPause) open the window; P, Esc and Keep playing close it. Games with a pause of their
+// own don't set FGP. While paused the game's clock stands still: no frames, no timers, and performance.now() doesn't move.
+(() => {
+  let on = false, box = null, off = 0, t0 = 0, n = 0; const wait = new Map();
+  const now0 = performance.now.bind(performance), raf0 = window.requestAnimationFrame.bind(window), caf0 = window.cancelAnimationFrame.bind(window), st0 = window.setTimeout.bind(window), ct0 = window.clearTimeout.bind(window), si0 = window.setInterval.bind(window);
+  performance.now = () => (on ? t0 : now0()) - off;
+  window.requestAnimationFrame = f => { let id; id = raf0(t => { if (on) wait.set('r' + id, () => f(performance.now())); else f(t - off); }); return id; };
+  window.cancelAnimationFrame = id => { wait.delete('r' + id); caf0(id); };
+  window.setTimeout = (f, ms, ...a) => { let id; id = st0(() => { const go = () => typeof f === 'function' ? f(...a) : (0, eval)(f); if (on) wait.set('t' + id, go); else go(); }, ms); return id; };
+  window.clearTimeout = id => { wait.delete('t' + id); ct0(id); };
+  window.setInterval = (f, ms, ...a) => si0(() => { if (!on) f(...a); }, ms);
+  const G = () => window.FGP, can = () => { try { return !!(G() && G().can()); } catch (e) { return false; } };
+  const hush = () => { try { window.__fgSound && window.__fgSound(); } catch (e) {} };
+  function build() {
+    box = document.createElement('div'); box.id = 'fgPause'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Paused');
+    box.innerHTML = '<style>#fgPause{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(20,24,40,.62);touch-action:manipulation}#fgPause.on{display:flex}#fgPause>div{background:#fff;border-radius:26px;padding:18px 22px 22px;width:min(330px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}#fgPause b{font:700 30px/1.15 Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#1f2a36}#fgPause button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;border-radius:16px;font:600 21px/50px Fredoka,"Trebuchet MS",system-ui,sans-serif;background:#e9edf3;color:#1f2a36;text-align:center}#fgPause button:first-of-type{background:#ffc93c}#fgPause button:focus-visible{outline:4px solid #2468b0;outline-offset:2px}@media (max-height:300px){#fgPause b{display:none}#fgPause button{min-height:44px;line-height:44px}}</style><div><b>Paused</b><button data-p="go">Keep playing</button><button data-p="again">Start over</button><button data-p="leave"></button></div>';
+    box.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (!b) return; const g = G(), k = b.dataset.p; hide(); if (k === 'again') g.again(); if (k === 'leave') g.leave(); });
+    document.body.appendChild(box);
+  }
+  function show() {
+    if (on || !can()) return; if (!box) build(); const g = G(), q = s => box.querySelector('[data-p=' + s + ']');
+    q('again').style.display = g.again ? '' : 'none'; q('leave').textContent = g.leaveText || 'Leave';
+    t0 = now0(); on = true; window.fgPaused = true; box.classList.add('on'); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} hush(); if (g.let) g.let(); q('go').focus({ preventScroll: true });
+  }
+  function hide() {
+    if (!on) return; off += now0() - t0; on = false; window.fgPaused = false; box.classList.remove('on'); hush(); if (document.activeElement && box.contains(document.activeElement)) document.activeElement.blur();
+    const l = [...wait.values()]; wait.clear(); st0(() => l.forEach(f => { try { f(); } catch (e) { st0(() => { throw e; }); } }), 0);
+  }
+  window.fgPause = show;
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches && e.target.matches('input:not([type=range]):not([type=checkbox]),textarea')) return;
+    const p = e.code === 'KeyP' || e.key === 'Escape';
+    if (!on) { if (p && can()) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) show(); } return; }
+    e.stopImmediatePropagation(); if (p) { e.preventDefault(); if (!e.repeat) hide(); return; }
+    const d = /^Arrow(Down|Right)$|^Key[SD]$/.test(e.code) ? 1 : /^Arrow(Up|Left)$|^Key[WA]$/.test(e.code) ? -1 : 0, l = [...box.querySelectorAll('button')].filter(b => b.offsetParent);
+    if (d) { e.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); }
+    else if (e.code === 'Space' || e.code === 'Enter') { if (e.repeat) e.preventDefault(); else if (!l.includes(document.activeElement)) { e.preventDefault(); l[0].focus(); } }   // the browser presses the button that has the focus
+  }, true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) show(); });
+  // Browsers make no click for a tap while another finger still rests on the screen, so then the lifted finger presses the button itself.
+  // A game that does this on its own has already called preventDefault.
+  addEventListener('touchend', e => {
+    if (!e.touches.length || !e.cancelable || e.defaultPrevented) return; const b = e.target.closest && e.target.closest('button'); if (!b || b.disabled) return;
+    const t = e.changedTouches[0], r = b.getBoundingClientRect(); e.preventDefault(); if (t.clientX > r.left - 12 && t.clientX < r.right + 12 && t.clientY > r.top - 12 && t.clientY < r.bottom + 12) b.click();
+  }, { passive: false });
+})();
+</script><script>// Added to every mini game inside Friend gift games (build.py puts it first in <head>).
 // Gives each friend their own saves, the page's voice and sound switch, and keyboard play on laptops. CFG comes from build.py.
 (() => {
   const CFG = {"snd": 1};
@@ -59,8 +107,10 @@
   SP.removeItem = function (k) { return r0.call(this, pre + k); };
   // the page plays each game's music (more/music.js); a game can turn it down, or off while it plays a tune of its own: fgMusic(0 to 1)
   window.fgMusic = v => { try { P.GMUS.level = v; } catch (e) {} };
+  // a livelier version of the same tune while things go well: fgMood.up(0.2) for each good thing, fgMood.least(0.8) for a last lap or a boost, fgMood.oops() for a mistake
+  window.fgMood = { up: (w, s) => { try { P.GMUS.up(w, s); } catch (e) {} }, least: (v, s) => { try { P.GMUS.least(v, s); } catch (e) {} }, oops: () => { try { P.GMUS.oops(); } catch (e) {} } };
   // ---- voice and sound: same voice as the page, and quiet when the page is quiet ----
-  const quiet = () => { if (document.hidden) return true; try { return !!FG && !FG.sound; } catch (e) { return false; } };   // also while the tab is in the background, or its music would play on
+  const quiet = () => { if (document.hidden || window.fgPaused) return true; try { return !!FG && !FG.sound; } catch (e) { return false; } };   // also while the tab is in the background, or its music would play on
   if (window.speechSynthesis) {
     const S = speechSynthesis, speak = S.speak.bind(S);
     S.speak = u => {
@@ -343,21 +393,23 @@ window.makeCheer = function (o) {
     clearTimeout(mini.t); mini.t = setTimeout(() => { mini.el.style.opacity = 0; }, ms || stay || 2000);
   }
 
+  const M = () => window.fgMood || window.GMUS, lively = (n, secs) => { const m = M(); if (m && m.least && n > 1) m.least([0, 0, .4, .6, .75][n] || 1, secs); }, dull = () => { const m = M(); if (m && m.oops) m.oops(); };   // the music follows the combo (more/music.js)
+
   return {
     state: of,
     quick(at, a) {
       a = a || {}; const s = of(0), lv = o.level(), now = performance.now(), ms = a.ms === undefined ? [5000, 3500, 2500][lv] : a.ms; if (s.till && now > s.till) s.combo = 0;
-      s.till = ms ? now + ms : 0; s.combo++; s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
+      s.till = ms ? now + ms : 0; s.combo++; lively(s.combo, 6); s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
       const bells = a.id || step ? note(g => (a.id ? pay(g, a.id, 1) : 0) + (step ? pay(g, '#' + s.combo, step) : 0)) : 0; if (bells) o.earn(bells);
       ring(s.combo); sparks(at, big ? 34 : 8); if (big) { fanfare(s.combo); if (a.rain !== false && s.combo >= 5) drop(12, 0, 1); }
       strip(s.combo, step ? LINES[s.combo] + (bells ? '  +' + bells + ' 🔔' : '') : big ? s.combo + ' in a row!' : '', ms); return { bells: bells, combo: s.combo };
     },
-    slip() { lose(of(0), o.level()); if (mini) mini.el.style.opacity = 0; },
+    slip() { lose(of(0), o.level()); dull(); if (mini) mini.el.style.opacity = 0; },
     ask(id, a) { const s = of(a && a.p || 0); s.q = { id: String(id), wrong: 0, t: performance.now(), back: note(g => !!g.miss[id]) }; s.rest = 0; },
     right(at, a) {
       a = a || {}; const p = a.p || 0, n = a.of || 1, s = of(p), q = s.q || { id: 'x', wrong: 0 }, lv = o.level(), first = !q.wrong; let bells = 0, words; s.q = null; s.rest = 0;
       if (!first) { tone(659, 0.05, 0.3, 0.09); sparks(at, 6); if (n > 1) show(p, n, s.combo, pick(LINES.later), 0, 1200); else strip(s.combo, pick(LINES.later), 0, 1200); return { first: false, bells: 0, combo: s.combo }; }
-      s.combo++; s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
+      s.combo++; lively(s.combo, 12); s.best = Math.max(s.best, s.combo); const step = STEPS[s.combo], big = step || (s.combo > 10 && s.combo % 5 === 0);
       bells = note(g => pay(g, q.id, q.back ? 1 : 2) + (step ? pay(g, '#' + s.combo, step) : 0)); if (bells) o.earn(bells);
       words = step ? LINES[s.combo] : q.back ? LINES.back[0] : pick(LINES.first);
       ring(s.combo); sparks(at, big ? 24 : 10); if (big) fanfare(s.combo);
@@ -368,7 +420,7 @@ window.makeCheer = function (o) {
     },
     wrong(at, a) {
       a = a || {}; const p = a.p || 0, s = of(p), q = s.q || (s.q = { id: 'x', wrong: 0, t: 0 }), lv = o.level(), now = performance.now(), rest = now - q.t < 1000 ? 2600 : 1300;
-      if (!q.wrong++) { lose(s, lv); note(g => { g.miss[q.id] = 1; }); }
+      if (!q.wrong++) { lose(s, lv); dull(); note(g => { g.miss[q.id] = 1; }); }
       q.t = now + rest; s.rest = now + rest; const b = a.box; if (b) { b.style.pointerEvents = 'none'; b.style.opacity = 0.55; clearTimeout(b.ftT); b.ftT = setTimeout(() => { b.style.pointerEvents = ''; b.style.opacity = ''; }, rest); }
       return rest;
     },
@@ -480,7 +532,8 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 /* flight */
 #flight{position:relative}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;left:10px;right:10px;top:4px;display:flex;align-items:center;gap:10px;font-weight:bold;font-size:clamp(16px,3.4vmin,24px);pointer-events:none}
+#fPz{position:absolute;top:4px;right:8px;width:48px;height:44px;padding:0;border:0;border-radius:14px;background:rgba(255,255,255,.9);color:#232a4d;z-index:3;cursor:pointer}
+#hud{position:absolute;left:10px;right:66px;top:4px;display:flex;align-items:center;gap:10px;font-weight:bold;font-size:clamp(16px,3.4vmin,24px);pointer-events:none}
 #prog{flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,.2);overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dff9c,#ffd23f);border-radius:7px}
 /* planet */
@@ -599,7 +652,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 
   <div class="scr" id="flight">
     <canvas id="cv"></canvas>
-    <div id="hud"><span id="hudS">⭐ 0</span><div id="prog"><i></i></div><span id="hudP"></span></div>
+    <div id="hud"><span id="hudS">⭐ 0</span><div id="prog"><i></i></div><span id="hudP"></span></div><button id="fPz" aria-label="Pause"><svg viewBox="0 0 24 24" width="26" height="26" style="display:block;margin:auto"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>
   </div>
 
   <div class="scr" id="planet">
@@ -1133,7 +1186,9 @@ const steerTo = e => { if (!F) return; const r = cv.getBoundingClientRect(); F.t
 cv.addEventListener('pointerdown', e => { steerTo(e); ac(); });
 cv.addEventListener('pointermove', e => { if (e.buttons || e.pointerType !== 'mouse') steerTo(e); });
 const keys = {};
-addEventListener('keydown', e => { keys[e.key] = 1; }); addEventListener('keyup', e => { keys[e.key] = 0; });
+const kn = e => e.key.length === 1 ? e.key.toLowerCase() : e.key; addEventListener('keydown', e => { keys[kn(e)] = 1; }); addEventListener('keyup', e => { keys[kn(e)] = 0; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
+window.FGP = { can: () => screen === 'flight' && !!F && !F.dead, again: () => startFlight(F.p), leave: () => openMap(), leaveText: 'Star map' };
+$('fPz').onclick = () => window.fgPause ? fgPause() : openMap();
 function rocketBox() { const W = cv.width, H = cv.height, rh = H * .3, ar = (F.img.naturalWidth || 104) / (F.img.naturalHeight || 300); let rw = rh * ar; const rr = Math.min(1, W * .26 / rw); return { w: rw * rr, h: rh * rr, x: F.x * W, y: H * .86 - rh * rr }; }
 function tick(dt) {
   const W = cv.width, H = cv.height;
@@ -1157,9 +1212,9 @@ function tick(dt) {
     const ox = o.x * W, oy = o.y * H, orr = o.r * Math.min(W, H) * 1.4;
     const nx = Math.max(rb.x - rb.w * .3, Math.min(rb.x + rb.w * .3, ox)), ny = Math.max(rb.y, Math.min(rb.y + rb.h * .8, oy));
     if (!o.gone && (ox - nx) ** 2 + (oy - ny) ** 2 < orr * orr) {
-      if (o.k === 'star') { o.gone = 1; F.stars++; beep(880 + (F.stars % 5) * 110, .08, 'triangle', .05); }
-      else if (o.k === 'comet') { o.gone = 1; F.stars += 5; yay(); fmsg('Lucky comet! Plus 5 stars!'); }
-      else if (F.hurt <= 0) { o.gone = 1; F.hurt = 1.2; boop(); const lose = Math.min(2, F.stars); F.stars -= lose; for (let i = 0; i < lose; i++) F.obj.push({ k: 'lost', x: F.x, y: rb.y / H + .05, vx: (Math.random() - .5) * .6, vy: -.5, r: .03 }); if (Math.random() < .5) fmsg('Bonk! Steer around the rocks.'); }
+      if (o.k === 'star') { o.gone = 1; F.stars++; window.fgMood && fgMood.up(.15, 4); beep(880 + (F.stars % 5) * 110, .08, 'triangle', .05); }
+      else if (o.k === 'comet') { o.gone = 1; F.stars += 5; window.fgMood && fgMood.least(.9, 7); yay(); fmsg('Lucky comet! Plus 5 stars!'); }
+      else if (F.hurt <= 0) { o.gone = 1; F.hurt = 1.2; window.fgMood && fgMood.oops(); boop(); const lose = Math.min(2, F.stars); F.stars -= lose; for (let i = 0; i < lose; i++) F.obj.push({ k: 'lost', x: F.x, y: rb.y / H + .05, vx: (Math.random() - .5) * .6, vy: -.5, r: .03 }); if (Math.random() < .5) fmsg('Bonk! Steer around the rocks.'); }
     }
   });
   F.obj = F.obj.filter(o => !o.gone && o.y < 1.2 && o.y > -.5);
