@@ -101,7 +101,7 @@
   // ---- one typeface everywhere: words drawn on a canvas use the page's font too (ui.css does the same for the rest) ----
   const FD = window.CanvasRenderingContext2D && Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font'), seen = {};
   if (FD && FD.set) Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', { configurable: true, enumerable: true, get: FD.get, set(v) {
-    v = String(v); let f = seen[v]; if (!f) f = seen[v] = /Emoji|Symbol|Fredoka/.test(v) ? v : v.replace(/((?:^|\s)[\d.]+(?:px|em|rem)(?:\/[\d.]+)?)\s+.*$/, '$1 Fredoka,"Trebuchet MS",system-ui,sans-serif'); FD.set.call(this, f); } });
+    v = String(v); let f = seen[v]; if (!f) f = seen[v] = /Emoji|Symbol|Fredoka|Bangers/.test(v) ? v : v.replace(/((?:^|\s)[\d.]+(?:px|em|rem)(?:\/[\d.]+)?)\s+.*$/, '$1 Fredoka,"Trebuchet MS",system-ui,sans-serif'); FD.set.call(this, f); } });
   if (document.fonts && document.fonts.load) document.fonts.load('600 20px Fredoka').catch(() => {});
   // ---- made-up taps from the keyboard hand need these two to be forgiving ----
   const cap = Element.prototype.setPointerCapture; Element.prototype.setPointerCapture = function (id) { try { cap.call(this, id); } catch (e) {} };

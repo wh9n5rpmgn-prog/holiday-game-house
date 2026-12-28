@@ -102,7 +102,7 @@
   // ---- one typeface everywhere: words drawn on a canvas use the page's font too (ui.css does the same for the rest) ----
   const FD = window.CanvasRenderingContext2D && Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font'), seen = {};
   if (FD && FD.set) Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', { configurable: true, enumerable: true, get: FD.get, set(v) {
-    v = String(v); let f = seen[v]; if (!f) f = seen[v] = /Emoji|Symbol|Fredoka/.test(v) ? v : v.replace(/((?:^|\s)[\d.]+(?:px|em|rem)(?:\/[\d.]+)?)\s+.*$/, '$1 Fredoka,"Trebuchet MS",system-ui,sans-serif'); FD.set.call(this, f); } });
+    v = String(v); let f = seen[v]; if (!f) f = seen[v] = /Emoji|Symbol|Fredoka|Bangers/.test(v) ? v : v.replace(/((?:^|\s)[\d.]+(?:px|em|rem)(?:\/[\d.]+)?)\s+.*$/, '$1 Fredoka,"Trebuchet MS",system-ui,sans-serif'); FD.set.call(this, f); } });
   if (document.fonts && document.fonts.load) document.fonts.load('600 20px Fredoka').catch(() => {});
   // ---- made-up taps from the keyboard hand need these two to be forgiving ----
   const cap = Element.prototype.setPointerCapture; Element.prototype.setPointerCapture = function (id) { try { cap.call(this, id); } catch (e) {} };
@@ -723,7 +723,7 @@ function renderPlot(i) {
   d.innerHTML = `<span class="crop s${p.s}">${e}</span>` + (p.s < 3 && !p.wet ? '<span class="need">💧</span>' : '') + (p.s < 3 && p.wet ? `<span class="bar"><i style="width:${Math.min(100, p.t / gt(p) * 100)}%"></i></span>` : '') + (p.s === 3 ? '<span class="need">✋</span>' : '');
 }
 SAVE.plots.forEach((p, i) => renderPlot(i));
-const gt = p => SAVE.grew ? CROPS[p.c].g : 1.5;   // the very first crop grows in seconds
+function gt(p) { return SAVE.grew ? CROPS[p.c].g : 1.5; }   // the very first crop grows in seconds. A function, because plots are drawn before this line runs
 function plotAction(i) { const p = SAVE.plots[i]; if (!p) return 'plant'; if (p.s === 3) return 'harvest'; if (!p.wet) return 'water'; return 'wait'; }
 function plant(i, c, quiet) {
   if (SAVE.plots[i]) return false;
