@@ -114,6 +114,7 @@
   const SAFE = ['m:toybox', 'm:farm', 'm:aquarium', 'm:town', 'm:ocean', 'm:adventure', 'n:seek', 'm:science', 'm:monsters'];   // these keep everything as it happens, so leaving loses nothing
   const risky = () => !!here && touched && !SAFE.includes(here) && Date.now() - since > 8000;
   function playing(k) {
+    if (FG.stats) { if (k) FG.stats.begin(k); else FG.stats.end(); }   // how long each game is played (index.html, play stats)
     here = k; since = Date.now(); touched = false; const d = k && destOf(k); app.classList.toggle('playing', !!d); app.classList.toggle('many', !!d && d.parts.length > 1);
     modes.innerHTML = d && d.parts.length > 1 ? d.parts.map(p => `<button type="button" data-p="${p.k}" class="${p.k === k ? 'sel' : ''}" aria-pressed="${p.k === k}"><i aria-hidden="true">${p.e}</i><span>${p.t}</span></button>`).join('') : '';
     if (modes.innerHTML) { modes.setAttribute('aria-label', d.t); title.textContent = ''; }
@@ -143,9 +144,9 @@
     const home = document.getElementById('home'); scroll = home.scrollTop;
     FG.stopAll(); cur = g; const told = id === 'place' && toast.style.display === 'block'; if (!told) toast.style.display = 'none'; toast.style.top = told ? '130px' : ''; toast.style.pointerEvents = 'none'; // back in the house: keep saying what was earned
     const s = stars(); s.jar = s.jar || {}; s.now = ['me']; stars0 = s.jar.me || 0; bells0 = FG.bells | 0; opened = Date.now(); try { localStorage.setItem(starKey(), JSON.stringify(s)); } catch (e) {}
-    app.classList.remove('dollhouse', 'visiting', 'cardup'); frame = document.createElement('iframe'); frame.title = g.t; frame.allow = 'autoplay; fullscreen'; frame.src = 'g/' + id + '.html?v=eb64e2c8e5';
-    frame.onload = () => { try { const w = frame.contentWindow; w.focus(); ['pointerdown', 'keydown'].forEach(n => w.addEventListener(n, () => { touched = true; }, true)); } catch (e) {} };
-    scr.replaceChildren(frame); app.classList.add('mini'); app.classList.toggle('myhouse', id === 'place'); app.classList.toggle('side', !!g.side); FG.show('mini', g.t); label = back.textContent; playing(id === 'place' ? null : 'm:' + id); if (id !== 'place') { const d = destOf('m:' + id); FG.say(d && d.parts.length > 1 ? d.parts.find(p => p.k === 'm:' + id).t : g.t); }
+    app.classList.remove('dollhouse', 'visiting', 'cardup'); frame = document.createElement('iframe'); frame.title = g.t; frame.allow = 'autoplay; fullscreen'; frame.src = 'g/' + id + '.html?v=7dd22ccc64';
+    frame.onload = () => { try { const w = frame.contentWindow; w.focus(); ['pointerdown', 'keydown'].forEach(n => w.addEventListener(n, () => { touched = true; }, true)); if (FG.stats) ['pointerdown', 'pointermove', 'keydown'].forEach(n => w.addEventListener(n, FG.stats.poke, true)); } catch (e) {} };
+    scr.replaceChildren(frame); app.classList.add('mini'); app.classList.toggle('myhouse', id === 'place'); app.classList.toggle('side', !!g.side); FG.show('mini', g.t); label = back.textContent; playing(id === 'place' ? null : 'm:' + id); if (id === 'place' && FG.stats) FG.stats.begin('m:place'); if (id !== 'place') { const d = destOf('m:' + id); FG.say(d && d.parts.length > 1 ? d.parts.find(p => p.k === 'm:' + id).t : g.t); }
     if (matchMedia('(hover:hover) and (pointer:fine)').matches) { const k = document.createElement('span'); k.className = 'mgKeys'; k.textContent = '⌨️ ' + g.keys; document.getElementById('title').append(k); }
   }
   function unsure() { clearTimeout(sureT); back.classList.remove('sure'); back.textContent = label; }
@@ -162,7 +163,7 @@
   // Whatever closes the screen (Home, Escape), stop the game and say what was earned.
   new MutationObserver(() => {
     if (!cur || scr.classList.contains('on')) return;
-    const was = cur.id; cur = null; if (here && here[0] === 'm') playing(null); const quiet = swap; swap = false; clearTimeout(sureT); back.classList.remove('sure'); scr.replaceChildren(); frame = null; app.classList.remove('mini', 'visiting', 'cardup');
+    const was = cur.id; cur = null; if (FG.stats) FG.stats.end('m:' + was); if (here && here[0] === 'm') playing(null); const quiet = swap; swap = false; clearTimeout(sureT); back.classList.remove('sure'); scr.replaceChildren(); frame = null; app.classList.remove('mini', 'visiting', 'cardup');
     homeEl.scrollTop = scroll;
     // new stars become bells (the page may have done it already; each star pays once); a real visit (a minute or more) pays a few more, so games without stars pay too
     if (FG.settle) FG.settle();

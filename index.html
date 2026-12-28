@@ -268,6 +268,8 @@ img.photo{border-radius:50%;object-fit:cover!important;aspect-ratio:1;border:3px
 .big:active{transform:translateY(3px)}
 /* setup */
 #setup{-webkit-user-select:text;user-select:text}
+#stbody{width:min(760px,100%);margin:0 auto;background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;font-size:16px;line-height:1.4}#stbody p{margin:8px 0}#stbody h3{margin:18px 0 2px;font-size:18px}#stbody .chips{margin:6px 0}.stsum{font-size:18px}
+.stl{list-style:none;margin:12px 0 0;padding:0}.stl li{display:flex;gap:10px;padding:10px 0;border-top:1px solid #e3ece7}.sti{font-size:26px;line-height:1.2;width:34px;flex:none;text-align:center}.stl li>div{flex:1;min-width:0}.stt{display:flex;justify-content:space-between;gap:10px}.stt span{flex:none;font-weight:600}.stb{height:10px;margin:5px 0 4px}.stb i{display:block;height:100%;min-width:2px;background:#2b7a4b;border-radius:0 4px 4px 0}.stl small{font-size:14px;color:#4a5a52;display:block}#stnote{font-weight:600;color:var(--pine);min-height:1.4em}
 #form{width:min(760px,100%);display:flex;flex-direction:column;gap:14px;padding-bottom:30px;color:var(--ink);margin:0 auto}
 .box{background:#fff;border-radius:20px;padding:14px 16px}
 .box h3{margin:0 0 6px;font-size:20px;color:var(--pine)}
@@ -472,7 +474,7 @@ img.av{object-fit:cover!important;object-position:0 50%;aspect-ratio:1;image-ren
     </section>
 
     <section class="screen" id="who">
-      <div class="wrap"><div id="wgift"><span aria-hidden="true">🎁</span><h2>Christmas games</h2><p>A gift from Aliya, Isaiah and Audrey</p></div><div id="wgrid"></div><div class="wrow"><button type="button" id="wfr" class="gearb" hidden>👫 My friends</button><button type="button" id="waway" class="gearb" hidden>📦 Files put away</button><button type="button" id="wswap" class="gearb" hidden>🔁 Make room</button></div><p id="wnote"><b>Grown-ups:</b> save files stay in this browser on this device. In another browser, or on another device, the game starts with its own empty files. The games work best in Safari or Google Chrome. <span id="wlast"></span><button type="button" id="wmore">More about save files</button> <button type="button" id="wbk">Back up or restore</button></p></div>
+      <div class="wrap"><div id="wgift"><span aria-hidden="true">🎁</span><h2>Christmas games</h2><p>A gift from Aliya, Isaiah and Audrey</p></div><div id="wgrid"></div><div class="wrow"><button type="button" id="wfr" class="gearb" hidden>👫 My friends</button><button type="button" id="waway" class="gearb" hidden>📦 Files put away</button><button type="button" id="wstats" class="gearb" hidden>📊 Parent view</button><button type="button" id="wswap" class="gearb" hidden>🔁 Make room</button></div><p id="wnote"><b>Grown-ups:</b> save files stay in this browser on this device. In another browser, or on another device, the game starts with its own empty files. The games work best in Safari or Google Chrome. <span id="wlast"></span><span id="wcount" hidden>The game counts how long each game is played, on this device only. See it under Parent view.</span> <button type="button" id="wmore">More about save files</button> <button type="button" id="wbk">Back up or restore</button></p></div>
     </section>
 
     <section class="screen" id="lib">
@@ -484,8 +486,15 @@ img.av{object-fit:cover!important;object-position:0 50%;aspect-ratio:1;image-ren
       </div>
     </section>
 
+    <section class="screen" id="stats"><div id="stbody"></div></section>
+
     <section class="screen" id="setup">
       <div id="form">
+        <div class="box">
+          <h3>What gets played</h3>
+          <p>How often each game is opened, how long it's played, and which ones get left quickly.</p>
+          <button type="button" class="big" id="gostats">📊 See what gets played</button>
+        </div>
         <div class="box">
           <h3>Pictures for every game</h3>
           <p>Characters, sidekicks, bad guys, obstacles, items and extras. Add a photo or a drawing and it comes to life in the games.</p>
@@ -614,7 +623,7 @@ img.av{object-fit:cover!important;object-position:0 50%;aspect-ratio:1;image-ren
   </div>
 </div>
 
-<script src="gift.js?v=eb64e2c8e5"></script>
+<script src="gift.js?v=7dd22ccc64"></script>
 <script>
 // A function, not a bare { } block: Safari 16 and older can't see a block's own const/let from its functions.
 (() => {
@@ -1378,7 +1387,7 @@ function show(id, title) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   $('title').textContent = title || '';
   $('back').style.visibility = id === 'home' || id === 'who' ? 'hidden' : 'visible';
-  $('back').textContent = id === 'setup' || id === 'lib' ? '🏠 Done' : backWord();
+  $('back').textContent = id === 'setup' || id === 'lib' || id === 'stats' ? '🏠 Done' : backWord();
 }
 // The house (My Place) is the starting point. A game opened from one of its rooms (back) goes back to that room when it ends.
 const HOUSE = { back: false, room: '', visit: '' };
@@ -1403,7 +1412,7 @@ function unsure() { clearTimeout(sureT); if ($('back').classList.contains('sure'
 $('back').onclick = () => { beep(440);
   // a stray tap doesn't end a trip, and the trip is saved at every city
   if ($('drive').classList.contains('on') && driveOn && TRIP && !TRIP.over && !$('back').classList.contains('sure')) { $('back').classList.add('sure'); $('back').textContent = '🏠 Tap again to leave'; say(TRIP.to ? 'Tap again to leave.' : 'Tap again to leave. Your trip is saved.'); clearTimeout(sureT); sureT = setTimeout(unsure, 3000); return; }
-  unsure(); if ($('lib').classList.contains('on') && !guest) { openSetup(); return; } if ($('setup').classList.contains('on')) { save(); openWho(); return; } goHome(); };
+  unsure(); if ($('stats').classList.contains('on')) { if (window.GIFT) openWho(); else openSetup(); return; } if ($('lib').classList.contains('on') && !guest) { openSetup(); return; } if ($('setup').classList.contains('on')) { save(); openWho(); return; } goHome(); };
 $('ldone').onclick = () => $('back').click();
 // true once a key is used, or on a computer with a mouse
 let keyed = false;
@@ -4267,6 +4276,35 @@ $('wmore').onclick = () => {
     <h3>What erases them</h3><p>Clearing the browser's history or website data erases the files. A private window forgets them when it closes. Safari can also erase them after 7 days of browsing without opening the game.</p>
     <h3>On an iPhone or iPad</h3><p>Add the game to the Home Screen before the first play, then always open it from there. Safari's 7-day clean-up doesn't affect it there. The Home Screen game has its own files, separate from the ones in Safari.</p></div>`;
 };
+/* ---------- play stats ---------- */
+// How often and how long each game is played, kept in the player's own save file (F.plays) and shown only behind the admin password. Nothing is sent anywhere.
+// F.plays[part key] = { n: times opened, s: seconds played, q: times left within 30 seconds, m: longest visit in seconds, d: days played, a: first day, z: last day }
+// The families' copy (window.GIFT) counts too: the numbers stay in the save files on that device, and a grown-up sees them under Parent view.
+const PLAYLOG = (() => {
+  const IDLE = 180000, QUICK = 30, SAVE = 20000, num = v => Math.max(0, Math.floor(+v) || 0);
+  const day = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+  const clean = r => { r = r && typeof r === 'object' ? r : {}; const o = {}; 'nsqmd'.split('').forEach(k => { o[k] = num(r[k]); }); ['a', 'z'].forEach(k => { o[k] = /^\d{4}-\d\d-\d\d$/.test(r[k]) ? r[k] : ''; }); return o; };
+  let cur = null, last = 0, saved = 0;   // the visit going on, the last sign of a player, and the last save
+  // Time counts from one touch or key to the next. A gap of more than 3 minutes means nobody was playing, so it doesn't count.
+  function count() { if (!cur) return; const t = Date.now(), gap = t - last; last = t; if (gap > 0 && gap < IDLE) cur.ms += gap; }
+  function put() {
+    if (!cur) return; const r = cur.r, s = Math.floor(cur.ms / 1000); r.s += s - cur.put; cur.put = s; r.m = Math.max(r.m, s);
+    if (cur.quick && s >= QUICK) { cur.quick = false; r.q--; }
+    saved = Date.now(); save();
+  }
+  function poke() { if (!cur || document.hidden || Date.now() - last < 1000) return; count(); if (Date.now() - saved > SAVE) put(); }
+  function end(k) { if (!cur || (k && k !== cur.k)) return; count(); put(); cur = null; }
+  function begin(k) {
+    end(); if (!F) return;
+    if (!F.plays || typeof F.plays !== 'object' || Array.isArray(F.plays)) F.plays = {};
+    const r = F.plays[k] = clean(F.plays[k]), t = day(); quick = k !== 'm:place'; r.n++; if (quick) r.q++; if (r.z !== t) { r.d++; r.z = t; } r.a = r.a || t;   // a visit is a quick one until it has lasted 30 seconds; the house opens by itself between games, so it is never one
+    cur = { k, r, ms: 0, put: 0, quick }; last = Date.now(); put();
+  }
+  ['pointerdown', 'pointermove', 'keydown'].forEach(n => window.addEventListener(n, poke, true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { count(); put(); } else last = Date.now(); });
+  window.addEventListener('pagehide', () => { if (!document.hidden) count(); put(); });
+  return { begin, end, poke, clean };
+})();
 /* ---------- backups ---------- */
 // One text file with every player, their mini-game saves and the friends they made. A grown-up keeps it; nothing is sent anywhere by the game.
 // Password hashes and the grown-ups' setup stay out. The file has no key prefixes in it, so it restores in any copy of the game.
@@ -4644,6 +4682,50 @@ function openSetup() {
   chips(); picUI(); fpick(); ages(); libUI(); delArm = false; $('fdel').textContent = 'Remove this friend';
   $('setup').scrollTop = 0;
 }
+/* ---------- what gets played (behind the admin password) ---------- */
+let stFile = 'all', stSort = 's';
+const stTime = s => s < 60 ? `${s} sec` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} hr${s % 3600 < 60 ? '' : ` ${Math.floor(s % 3600 / 60)} min`}`;
+const stMany = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const stDay = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const stParts = () => [{ k: 'm:place', t: 'My house', e: '🏡' }].concat(...(window.FGmini ? FGmini.dests : []).map(d => d.parts.map(p => ({ k: p.k, e: p.e, t: d.parts.length > 1 ? `${d.t}: ${p.t}` : d.t }))));
+// every file with numbers in it, by its number and never by name; files that were put away count under All files
+const stFiles = () => R.list.filter(f => f.plays && typeof f.plays === 'object' && Object.keys(f.plays).length);
+function stRows() {
+  const from = stFiles().filter(f => stFile === 'all' || f.slot === +stFile);
+  return stParts().map(p => { const r = PLAYLOG.clean({});
+    from.forEach(f => { const q = PLAYLOG.clean(f.plays[p.k]); r.n += q.n; r.s += q.s; r.q += q.q; r.d += q.d; r.m = Math.max(r.m, q.m); if (q.a && (!r.a || q.a < r.a)) r.a = q.a; if (q.z > r.z) r.z = q.z; });
+    return Object.assign(p, r, { avg: r.n ? Math.round(r.s / r.n) : 0 }); });
+}
+const stText = rows => ['Game,Times opened,Minutes played,Average minutes,Longest minutes,Days played,Left within 30 seconds,First day,Last day'].concat(rows.map(r => [`"${r.t}"`, r.n, (r.s / 60).toFixed(1), (r.avg / 60).toFixed(1), (r.m / 60).toFixed(1), r.d, r.q, r.a, r.z].join(','))).join('\n');
+function openStats() { stopAll(); stFile = 'all'; show('stats', 'What gets played'); drawStats(); $('stats').scrollTop = 0; }
+function drawStats(note) {
+  const slots = stFiles().filter(f => f.slot && !f.gone).map(f => f.slot).sort((a, b) => a - b), all = stRows(), max = Math.max(1, ...all.map(r => r[stSort]));
+  const rows = all.filter(r => r.n).sort((a, b) => b[stSort] - a[stSort] || b.s - a.s || b.n - a.n), none = all.filter(r => !r.n), sum = k => rows.reduce((t, r) => t + r[k], 0), games = rows.filter(r => r.k !== 'm:place').length, first = rows.map(r => r.a).filter(Boolean).sort()[0];
+  const chip = (g, v, t, on) => `<button type="button" class="chip${on ? ' sel' : ''}" aria-pressed="${on}" data-${g}="${v}">${t}</button>`;
+  const val = r => stSort === 'n' ? `${stMany(r.n, 'time')}` : stSort === 'q' ? `${r.q} of ${r.n}` : stSort === 'avg' ? stTime(r.avg) : stTime(r.s);
+  $('stbody').innerHTML = `${slots.length > 1 ? `<div class="chips" role="group" aria-label="Save file">${chip('f', 'all', 'All files', stFile === 'all')}${slots.map(s => chip('f', s, `File ${s}`, stFile === s)).join('')}</div>` : ''}
+    ${rows.length ? `<p class="stsum"><b>${stTime(sum('s'))}</b> played in ${stMany(games, 'game')}${games < rows.length ? ' and the house' : ''}, opened ${stMany(sum('n'), 'time')} since ${stDay(first)}.</p>
+    <div class="chips" role="group" aria-label="Order">${[['s', 'Time played'], ['avg', 'Time per visit'], ['n', 'Times opened'], ['q', 'Left quickly']].map(([k, t]) => chip('o', k, t, stSort === k)).join('')}</div>
+    <ol class="stl">${rows.map(r => `<li><span class="sti" aria-hidden="true">${r.e}</span><div><div class="stt"><b>${esc(r.t)}</b><span>${val(r)}</span></div><div class="stb"><i style="width:${r[stSort] / max * 100}%"></i></div><small>${stSort === 's' ? '' : stTime(r.s) + ' in all · '}${stSort === 'n' ? '' : `opened ${stMany(r.n, 'time')} · `}on ${stMany(r.d, 'day')}${stSort === 'avg' ? '' : ` · ${stTime(r.avg)} a visit`} · longest ${stTime(r.m)}${stSort === 'q' || !r.q ? '' : ` · left quickly ${r.q}`}</small></div></li>`).join('')}</ol>` : '<p class="stsum">Nothing yet. Play a game, then come back here.</p>'}
+    ${rows.length && none.length ? `<h3>Not opened yet</h3><p>${none.map(r => `${r.e} ${esc(r.t)}`).join(', ')}</p>` : ''}
+    <h3>How this is counted</h3><p>Time counts while someone is touching the screen or using the keys. A break of more than 3 minutes is left out. "Left quickly" means the game was closed within 30 seconds. With more than one save file, All files adds up each file's days. These numbers are only from this browser on this device, and nothing is sent anywhere.</p>
+    ${rows.length ? '<div class="row"><button type="button" class="btn" id="stcopy">📋 Copy as a table</button><button type="button" class="btn lt" id="stclear">Start counting again</button></div>' : ''}<p id="stnote" role="status">${note || ''}</p>`;
+  if (!rows.length) return;
+  $('stcopy').onclick = async () => { const t = stText(rows); let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove(); } beep(ok ? 880 : 220); $('stnote').textContent = ok ? 'Copied. Paste it into a spreadsheet or a message.' : 'This browser would not copy it.'; };
+  let sure = false; $('stclear').onclick = () => { if (!sure) { sure = true; $('stclear').textContent = 'Tap again to erase these numbers for all files'; beep(330); return; } R.list.forEach(f => { delete f.plays; }); save(); stFile = 'all'; drawStats('The numbers start again from zero. Games, stars and bells are untouched.'); };
+}
+$('stats').addEventListener('click', e => { const f = e.target.closest('[data-f]'), o = e.target.closest('[data-o]'); if (!f && !o) return; beep(600); if (f) stFile = f.dataset.f === 'all' ? 'all' : +f.dataset.f; else stSort = o.dataset.o; drawStats(); const q = $('stbody').querySelector(f ? `[data-f="${stFile}"]` : `[data-o="${stSort}"]`); if (q) q.focus({ preventScroll: true }); });
+$('gostats').onclick = () => { beep(560); openStats(); };
+// the families' copy has no admin password: there a grown-up answers a sum, as for its other grown-up steps
+$('wstats').hidden = $('wcount').hidden = !window.GIFT;
+$('wstats').onclick = () => {
+  const a = 12 + Math.floor(Math.random() * 7), b = 6 + Math.floor(Math.random() * 4);
+  beep(560); openPanel('Parent view'); say('Ask a grown-up to help.');
+  $('tbody').innerHTML = `<div class="pwbox"><p>Grown-ups, what is ${a} × ${b}? This shows how long each game has been played on this device.</p><input type="text" inputmode="numeric" id="vsum" autocomplete="off" aria-label="Answer"><p id="pwnote" role="alert"></p><button type="button" class="big" id="vgo">Open</button></div>`;
+  const go = () => { if (+$('vsum').value === a * b) { beep(880); openStats(); } else { $('vsum').value = ''; $('pwnote').textContent = "That's not it. Try again."; beep(220); } };
+  $('vgo').onclick = go; $('tbody').onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'vsum') { e.preventDefault(); go(); } }; $('vsum').focus();
+};
+
 function toysUI() {
   $('toys').innerHTML = TOYS.map(t => `<div class="toy"><img alt=""><input type="text" id="tn_${t.id}" data-t="${t.id}" autocomplete="off" aria-label="Name" placeholder="${t.n}"><label class="btn lt" for="tp_${t.id}">📷 ${toySaved(t).pic ? 'Change photo' : 'Add photo'}</label><input type="file" id="tp_${t.id}" data-t="${t.id}" accept="image/*">${toySaved(t).pic ? `<button type="button" class="btn lt" data-rt="${t.id}">Use drawing</button>` : ''}</div>`).join('');
   $('toys').querySelectorAll('.toy').forEach((el, i) => { setToy(el.querySelector('img'), TOYS[i]); el.querySelector('input[type=text]').value = toySaved(TOYS[i]).name || ''; });
@@ -4881,7 +4963,7 @@ window.makeCheer = function (o) {
 };
 /* end of cheer.js */
 window.FT = makeCheer({ game: 'road', extra: ['🚗', '⭐', '🎈', '🌈'], level: () => tier(), likes: () => F.likes, quiet: () => !sound, earn: n => earn(n), load: () => F.ft, save: b => { F.ft = b; save(); } });
-window.FG = { house: HOUSE, played, driveTo, label, isSample, made: MADE, save, earn, spend, settle, get bells() { return purse(); }, openAvatar, cars: { list: allCars, preview: previewCar, kodiak: kodiakArt, get locked() { return !(LIB.unlocks && LIB.unlocks.semi); } }, avatar: { of: f => heroOf(f || F) ? null : avOf(f || F), options: AVO, poses: AVPOSE, draw: avDraw, face: avFace, full: avFull, frame: avFrame, walk: avWalk, me: mePic, still: avStill, clean: avClean }, get F() { return F; }, get R() { return R; }, get friends() { return PALS; }, openFriends, grab, drawA, asCanvas, get sound() { return sound; }, nm, say, beep, show, goHome, stopAll, spoken, voice: () => VOICE || pickVoice() };
+window.FG = { house: HOUSE, stats: PLAYLOG, played, driveTo, label, isSample, made: MADE, save, earn, spend, settle, get bells() { return purse(); }, openAvatar, cars: { list: allCars, preview: previewCar, kodiak: kodiakArt, get locked() { return !(LIB.unlocks && LIB.unlocks.semi); } }, avatar: { of: f => heroOf(f || F) ? null : avOf(f || F), options: AVO, poses: AVPOSE, draw: avDraw, face: avFace, full: avFull, frame: avFrame, walk: avWalk, me: mePic, still: avStill, clean: avClean }, get F() { return F; }, get R() { return R; }, get friends() { return PALS; }, openFriends, grab, drawA, asCanvas, get sound() { return sound; }, nm, say, beep, show, goHome, stopAll, spoken, voice: () => VOICE || pickVoice() };
 window.bestVoice = window.FG.voice;
 
 /* ---------- boot ---------- */
@@ -4891,10 +4973,10 @@ const boot = d => { useR(d && d.R ? d.R : load()); openWho(); };
 if (HOT && HOT.ready) HOT.ready(boot); else boot((HOT && HOT.data) || {});
 })();
 </script>
-<script src="games.js?v=eb64e2c8e5" defer></script>
+<script src="games.js?v=7dd22ccc64" defer></script>
 <script>
 (function () { // a newer version is out: load it, but never in the middle of a game
-  var V = 'eb64e2c8e5', busy = false;
+  var V = '7dd22ccc64', busy = false;
   function calm() { var s = document.querySelector('.screen.on'), k = document.getElementById('task'); return (!s || s.id === 'home' || s.id === 'who') && !(k && k.classList.contains('on')); }
   function house() { var f = document.querySelector('iframe'), k = document.getElementById('task'); return !!f && !(k && k.classList.contains('on')) && /\/place(\.html)?(\?|$)/.test(f.src); } // the house saves with every tap, so coming back to it is a safe moment too
   function look(e) {
