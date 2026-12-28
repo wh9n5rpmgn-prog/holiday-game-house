@@ -655,7 +655,7 @@ img.av{object-fit:cover!important;object-position:0 50%;aspect-ratio:1;image-ren
   </div>
 </div>
 
-<script src="gift.js?v=47995a0224"></script>
+<script src="gift.js?v=24380d19b6"></script>
 <script>
 // A function, not a bare { } block: Safari 16 and older can't see a block's own const/let from its functions.
 (() => {
@@ -912,7 +912,7 @@ const BGM = (() => {
 // It stops when the house or the list is on, follows the page's sound button and the music button (same choice as the house music), and steps back while a voice talks.
 // A game can change it with fgMusic(0 to 1), from more/kit.js: 0 = silent while the game plays its own tune. Donut Drift and Melody's Band have no track here.
 const GMUS = window.GMUS = (() => {
-  const TRACKS = {"cookies":[43.52,0.8,"1a439165"],"bakery":[46.4,0.75,"86369f3c"],"ginger":[47.36,0.8,"06792983"],"tree":[51.2,0.85,"cfbfacad"],"ornaments":[43.52,0.8,"a638ca8f"],"art":[48.64,0.75,"df99f76f"],"monsters":[52.8,0.85,"86d87810"],"town":[51.84,0.75,"cc49a929"],"toybox":[48.64,0.65,"5fbfcf44"],"seek":[42.24,0.8,"89f57a25"],"story":[56.32,0.5,"0097acf3"],"rescue":[44.8,0.75,"5b681c5f"],"adventure":[53.76,0.75,"b5c1d16b"],"ocean":[48.64,0.85,"90228391"],"aquarium":[47.36,0.75,"07d53ce5"],"space":[53.76,0.75,"4d0163c6"],"farm":[51.84,0.7,"c3cfedca"],"dino":[51.2,0.85,"1f26bc07"],"cards":[52.8,0.7,"72402c3f"],"chess":[49.92,0.6,"06eac008"],"potty":[46.4,0.7,"65e06025"],"bandits":[51.84,0.65,"efdc37e8"],"robot":[49.6,0.65,"b3741173"],"detective":[51.2,0.7,"21b1d0b1"],"science":[46.4,0.7,"b0ffbe6a"],"drive":[48.0,0.7,"96b94b24"],"brickracer":[49.28,1,"9c1f8a59"],"drawtrack":[41.47197,0.85,"4b6c2c03"],"ride":[49.6,0.75,"c2f661b8"],"tank":[49.92,0.85,"eb74ba35"],"bossrush":[44.8,1,"9f6a4ec9"],"tactics":[42.24,0.7,"f04e1616"],"catch":[45.31197,0.75,"34646044"],"party":[47.61605,0.75,"1d2404dc"],"fort":[51.84,0.7,"5b830e88"]};   // id: [seconds, loudness, file version]
+  const TRACKS = {"cookies":[43.52,0.8,"2be368c5"],"bakery":[46.4,0.75,"27f04e02"],"ginger":[47.36,0.8,"1aa70db6"],"tree":[51.2,0.85,"6286e4ae"],"ornaments":[43.52,0.8,"668a70cd"],"art":[48.64,0.75,"906c66ba"],"monsters":[52.8,0.85,"97755394"],"town":[51.84,0.75,"957baad8"],"toybox":[48.64,0.65,"b76079fd"],"seek":[42.24,0.8,"a7377f33"],"story":[56.32,0.5,"41c01bc7"],"rescue":[44.8,0.75,"7146ac68"],"adventure":[53.76,0.75,"8519f8af"],"ocean":[48.64,0.85,"60e34ce4"],"aquarium":[47.36,0.75,"3fdf2a1c"],"space":[53.76,0.75,"314084a6"],"farm":[51.84,0.7,"efb91ddf"],"dino":[51.2,0.85,"0a28e1c1"],"cards":[52.8,0.7,"49519d19"],"chess":[49.92,0.6,"762ea23b"],"potty":[46.4,0.7,"5a92fe5f"],"bandits":[51.84,0.65,"4693536b"],"robot":[49.6,0.65,"4bae521d"],"detective":[51.2,0.7,"a093b005"],"science":[46.4,0.7,"a906c277"],"drive":[48.0,0.7,"df77380d"],"brickracer":[49.28,1,"5e98064f"],"drawtrack":[41.47197,0.85,"00968807"],"pickle":[40.95998,0.75,"a611cd03"],"ride":[49.6,0.75,"1ba22d32"],"tank":[49.92,0.85,"f758889b"],"bossrush":[44.8,1,"36def78d"],"tactics":[42.24,0.7,"b3aa7386"],"catch":[45.31197,0.75,"228f659a"],"party":[47.61605,0.75,"794de3b4"],"fort":[51.84,0.7,"517946a4"]};   // id: [seconds, loudness, file version]
   const OWN = { story: 'rescue' }, BASE = 0.3, TALK = 0.2, PAD = 0.25;   // Animal Rescue is "story" on this page, which is also the Storybook's id
   let key = null, id = null, level = 1, out = null, src = null, vol = -1, loading = null, heard = null, buf = null, bufId = null;
   const now = () => { const h = window.FGmini && FGmini.here; if (!h) return null; const n = h.slice(2), t = h[0] === 'n' && OWN[n] || n; return TRACKS[t] ? t : null; };
@@ -5006,10 +5006,10 @@ const boot = d => { useR(d && d.R ? d.R : load()); openWho(); };
 if (HOT && HOT.ready) HOT.ready(boot); else boot((HOT && HOT.data) || {});
 })();
 </script>
-<script src="games.js?v=47995a0224" defer></script>
+<script src="games.js?v=24380d19b6" defer></script>
 <script>
 (function () { // a newer version is out: load it, but never in the middle of a game
-  var V = '47995a0224', busy = false;
+  var V = '24380d19b6', busy = false;
   function calm() { var s = document.querySelector('.screen.on'), k = document.getElementById('task'); return (!s || s.id === 'home' || s.id === 'who') && !(k && k.classList.contains('on')); }
   function house() { var f = document.querySelector('iframe'), k = document.getElementById('task'); return !!f && !(k && k.classList.contains('on')) && /\/place(\.html)?(\?|$)/.test(f.src); } // the house saves with every tap, so coming back to it is a safe moment too
   function look(e) {
