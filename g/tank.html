@@ -2432,7 +2432,7 @@ function updateKeys() {
 }
 
 addEventListener('keydown', e => {
-  if (e.repeat) return;
+  if (e.repeat) { if (state === 'play' && KEYMAP[e.code]) e.preventDefault(); return; }
   if (e.code === 'KeyP' || e.code === 'Escape') {
     if (state === 'play') pause();
     else if (state === 'pause') resume();
