@@ -1785,7 +1785,7 @@ const dest = k => { try { return !TEST && P0.FGmini.destOf ? P0.FGmini.destOf(k)
 // A destination with several games shows them, so choosing one is the answer. It asks once per game until the page is opened again: the second time the child knows.
 const asked = () => (FG && FG.house ? FG.house.asked = FG.house.asked || {} : {});
 // One piece of furniture for several games of the same kind: it always asks which one.
-const CARGAMES = [['m:sim', 'Road Trip Sim'], ['m:drift', 'Donut Drift'], ['m:ink', 'Ink Racers']], carGames = () => CARGAMES.filter(q => opens(q[0])), partsOf = l => l.filter(q => opens(q[0])).map(([k, t]) => ({ k, t }));
+const CARGAMES = [['m:sim', 'Road Trip Sim'], ['m:drift', 'Donut Drift'], ['m:ink', 'Boosted']], carGames = () => CARGAMES.filter(q => opens(q[0])), partsOf = l => l.filter(q => opens(q[0])).map(([k, t]) => ({ k, t }));
 const HUBS = { car: { t: 'Car games', ask: 'Which car game?', parts: () => partsOf(CARGAMES) }, brick: { t: 'Brick workbench', ask: 'What do you want to build?', parts: () => partsOf([['m:brickracer', 'A brick car'], ['m:drawtrack', 'A race track']]) },
   g_mix: { t: 'Baking table', ask: 'What do you want to bake?', parts: () => partsOf([['m:cookies', 'Cookies'], ['m:ginger', 'Candy house']]) }, g_tree: { t: 'Christmas tree', ask: 'What do you want to do?', parts: () => partsOf([['m:tree', 'Trim the tree'], ['m:ornaments', 'Make ornaments']]) } };
 function launch(k, sure, hub) {
