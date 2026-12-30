@@ -442,6 +442,24 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 @media (max-height:520px){.rcW{grid-template-columns:repeat(4,1fr);gap:6px}.rcW button{min-height:44px;padding:0 8px;font-size:16px;border-width:3px}.rcW i{width:36px;height:20px}.rcW i:after{width:16px;height:16px}.rcW [aria-checked=true] i:after{transform:translateX(16px)}.rcW button:last-child:nth-child(odd){grid-column:1/-1}}
 @media (min-width:1000px) and (min-height:900px){.rcW button{min-height:62px;font-size:22px}.rcW em{font-size:18px}}
 
+/* Shared racer loading art. Honest indeterminate status, not a simulated percent. */
+.garage-load__card{width:min(100%,350px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px 16px;background:#fff7df;border:4px solid var(--ink,#1b1626);border-radius:20px;box-shadow:5px 6px 0 var(--ink,#1b1626);color:var(--ink,#1b1626);text-align:center}
+.garage-load__art{width:min(100%,260px);height:auto;display:block;flex:none;overflow:visible}
+.garage-load__title{font:400 clamp(26px,5.5vmin,42px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em}
+.garage-load__note{font:600 16px/1.25 Fredoka,"Trebuchet MS",sans-serif}
+.garage-load__wrench{transform-origin:166px 77px;animation:garage-tighten 2s ease-in-out infinite}
+.garage-load__spark{transform-origin:140px 70px;animation:garage-spark 2s ease-in-out infinite}
+@keyframes garage-tighten{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+@keyframes garage-spark{0%,100%{opacity:.75}50%{opacity:1}}
+.garage-load--inline .garage-load__card{width:100%;max-width:none;padding:0;gap:5px;border:0;border-radius:0;box-shadow:none;background:transparent}
+.garage-load--inline .garage-load__art{width:min(100%,148px)}
+.garage-load--inline .garage-load__title{font-size:clamp(22px,4.5vmin,30px)}
+.garage-load--inline .garage-load__note{font-size:14px}
+.garage-load--failed .garage-load__art,.garage-load--failed .garage-load__note{display:none}
+.garage-load--failed .garage-load__title{font:600 18px/1.4 Fredoka,"Trebuchet MS",sans-serif}
+@media (max-height:440px){.garage-load:not(.garage-load--inline) .garage-load__art{width:min(100%,190px)}.garage-load:not(.garage-load--inline) .garage-load__card{gap:5px;padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){.garage-load__wrench,.garage-load__spark{animation:none!important}}
+
 /* what to pick up and how far along you are, inside the green sign; the map */
 #nav{padding-bottom:17px!important;background-repeat:no-repeat}#navP{display:block;color:var(--sun);font-size:.94em}#navP:empty{display:none}#prog{position:absolute;left:12px;right:12px;bottom:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.4)}#nav.say #prog{visibility:hidden}#nav.say{padding-bottom:6px!important}
 #prog u,#prog i,#prog b,#prog s{position:absolute;top:50%}#prog u{left:0;height:5px;transform:translateY(-50%);background:#fff;border-radius:3px}#prog i{width:11px;height:11px;margin:-5.5px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}#prog i.got{background:#fff}#prog i.lost{opacity:.35}#prog b{width:0;height:0;margin:-8px -6px;border:6px solid transparent;border-left:12px solid #fff;border-right:0}#prog s{right:-3px;width:9px;height:13px;margin-top:-6.5px;background:repeating-conic-gradient(#fff 0 25%,var(--ink) 0 50%) 0 0/6px 6px}
@@ -505,7 +523,34 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 <div id="end" class="scr mid hide"><div class="card scroll"><h2 id="eH"></h2><div class="res"><div><span id="eK1"></span><b id="eG"></b><span id="eS"></span></div><div><span id="eK2"></span><b id="eW"></b><span id="eP"></span></div></div><p id="eStar"><b id="eN"></b><span id="eU"></span></p><p id="eC" class="hide"><b></b><span></span></p><p id="eL"></p><ul id="eR"></ul><div class="two"><button class="go" id="eGo">Drive again</button><button id="eOut">Change car</button></div><div class="two"><button id="eMap">Back to the map</button><button id="eQ">Map quiz</button></div><p id="eB"></p></div></div>
 <div id="book" class="scr mid hide"><div class="card scroll"><h2>Landmark book</h2><p id="bkS"></p><ul id="bkL"></ul><button class="go" id="bkGo">Back to the map</button></div></div>
 <div id="mq" class="scr mid hide"><div class="card"><h2 id="mqT"></h2><p id="mqS" role="status"></p><canvas id="mqC" role="img" aria-label="Map of the Bay Area without names, with four numbered dots. Tap one or press 1 to 4"></canvas><button class="go" id="mqGo">Skip</button></div></div>
-<div id="ld">Mixing the ink...</div>
+<div id="ld" class="garage-load" role="status" aria-live="polite"><div class="garage-load__card">
+  <svg class="garage-load__art" viewBox="0 0 280 156" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#1b1626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#ffcf1f" d="M20 139h240v10H20z"/>
+      <path fill="#fff7df" d="M38 92h204v46H38z"/>
+      <path fill="#2a2354" d="M51 125h178v13H51z"/>
+      <path fill="#e8302e" d="M70 60h121l12 62H65z"/>
+      <path fill="#b42129" d="M76 104h116v18H70z"/>
+      <path fill="#fff" d="M89 48h83v22H89z"/>
+      <path fill="#2f8fff" d="M101 27h34v20h-34zM143 31h18v17h-18z"/>
+      <path fill="#f5f2fa" d="M61 77h15v31H61zM194 79h16v29h-16z"/>
+      <path fill="#ffcf1f" d="M94 84h17v17H94zm27 0h17v17h-17zm27 0h17v17h-17z"/>
+      <circle cx="183" cy="91" r="14" fill="#fff"/>
+      <path fill="none" d="M183 83v8l6 3"/>
+      <g class="garage-load__wrench">
+        <path fill="#d6dce7" d="M218 11c-14 1-23 12-20 24l-39 36 12 13 40-36c12 3 24-6 24-19l-13 10-10-10z"/>
+        <path fill="#ffcf1f" d="M153 72l9-8 17 17-9 8z"/>
+      </g>
+      <g class="garage-load__spark" stroke="#1b1626" stroke-width="3">
+        <path fill="#ffcf1f" d="M238 50l5-10 5 10 10 5-10 5-5 10-5-10-10-5z"/>
+        <path fill="#fff" d="M42 49l4-8 4 8 8 4-8 4-4 8-4-8-8-4z"/>
+      </g>
+    </g>
+  </svg>
+  <div class="garage-load__title">Tuning up the engine…</div>
+  <div class="garage-load__note">Getting ready to play</div>
+</div>
+</div>
 <script>// SPDX-FileCopyrightText: 2022-2024 Jorrit Rouwe
 // SPDX-License-Identifier: MIT
 // This is Web Assembly version of Jolt Physics, see: JoltPhysics.js by jrouwe
@@ -3187,6 +3232,15 @@ function raceControls(o) {
   return { IN, KEYS, el, clear, nextView, flipAssist, switches, paintSwitches, fresh, hint, on: k => !!(IN[k] || KEYS[k]), steer: () => clamp(IN.st + (IN.r || KEYS.r ? 1 : 0) - (IN.l || KEYS.l ? 1 : 0), -1, 1) };
 }
 
+// The markup is embedded by the three racer builders. Never invent progress
+// or delay a ready game. A failure message hides the decorative motion.
+function garageLoadMessage(el, message, failed = false) {
+  const title = el.querySelector('.garage-load__title');
+  el.classList.toggle('garage-load--failed', failed);
+  if (title) title.textContent = message;
+  else el.textContent = message;
+}
+
 // ===== music of the three racing games: "Midnight Donuts", one tune, played a little differently by each game (TWISTS) and fuller while a run goes well (heat) =====
 // Each game's sound.js says which twist it plays and has music(on); its main.js tells heat() in every picture how hot the run is. This file only uses AC, outNode, noiseBuf and nb from sound.js.
 // One step = a sixteenth note. 32 bars, then round again. Notes count up a Japanese five-note scale (on D: D E F A B-flat).
@@ -5241,7 +5295,7 @@ const world = () => RD.fw ? fwStream(R.at(RD.home)) : (buildWorld(), roadBodies(
 function fwHome(s) { fwBegin(); setTrip(); setSights(); for (const c of TR) { park(c); c.path = R; } fwStream(R.at(s)); }
 // another drive: put the old world away and build the new one
 async function setDrive(id, rt) {
-  if (rt) { SAVE.rt = rt; keep(); } if (id === ID) return; $('ld').textContent = 'Building the road...'; show('ld', true); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
+  if (rt) { SAVE.rt = rt; keep(); } if (id === ID) return; garageLoadMessage($('ld'), 'Building the road…'); show('ld', true); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
   for (const c of TR) park(c); if (RD.fw) fwClearAll(); for (const c of CH) { gl.deleteVertexArray(c.m.v); gl.deleteBuffer(c.m.b); } CH.length = POLES.length = NECK.length = 0; ROADB.splice(0).forEach(b => { PH.bi.RemoveBody(b); PH.bi.DestroyBody(b); });
   setRoad(id); SAVE.drive = id; keep(); setTrip(); setSights(); world(); PH.sys.OptimizeBroadPhase(); for (const c of TR) c.path = R; P1 = { touch() {} }; skN = 0; show('ld', false);
 }
