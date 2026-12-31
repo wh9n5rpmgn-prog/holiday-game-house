@@ -629,22 +629,22 @@ h2{margin:0;font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing
 @media (max-height:520px){#tip{font-size:16px;padding:5px 12px}}
 @media (max-width:700px){#tip{left:var(--l);right:var(--r);transform:none;width:auto;max-width:none;font-size:17px;padding:8px 12px;top:calc(var(--t) + var(--sc) * 1.55 + 14px)}#tip.lo{left:var(--l);top:calc(var(--t) + var(--sc) * 1.55 + 122px)}}@media (max-width:560px){#meter{top:calc(var(--t) + var(--sc) * 1.55 + 14px)}.sc #meter{top:calc(var(--t) + var(--sc) * 1.55 + 122px)}}@media (max-width:380px){#mB{width:120px}}@media (min-width:900px) and (min-height:600px){#qk{font-size:20px}}
 /* the buttons and key hints that the three racing games share (controls.js). Each game sets --l --r --t --b, the safe edges */
-.rc{--ph:clamp(78px,13.5vmin,118px);--pw:clamp(150px,30vmin,270px);--mb:clamp(84px,15vmin,132px);--sb:clamp(62px,11vmin,96px);position:absolute;inset:0;pointer-events:none}
+.rc{--ph:clamp(78px,13.5vmin,118px);--pw:clamp(150px,30vmin,270px);--mb:clamp(84px,15vmin,132px);--sb:clamp(62px,11vmin,96px);--hb:clamp(48px,8.2vmin,74px);position:absolute;inset:0;pointer-events:none}
 .rc b{pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;border:4px solid #1b1626;background:rgba(255,255,255,.88);color:#1b1626;font:400 clamp(17px,2.9vmin,25px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .rc b.dn{background:#ffcf1f;color:#1b1626}
 .rcL{position:absolute;left:var(--l);bottom:var(--b);display:flex;flex-direction:column;gap:10px;width:var(--pw)}.rcU{display:flex;gap:10px}.rcU b{flex:1;height:clamp(48px,7.6vmin,66px);border-radius:14px}
 .rc #rcS{position:relative;height:var(--ph);border-radius:calc(var(--ph) / 2);justify-content:space-between;padding:0 4.5%}#rcS svg{width:24%;height:42%}.rc #rcS.dn{background:rgba(255,255,255,.95)}
 #rcS i{position:absolute;left:35%;top:50%;width:30%;height:0}#rcS i:before{content:"";position:absolute;left:50%;top:0;width:calc(var(--ph) - 30px);height:calc(var(--ph) - 30px);transform:translate(-50%,-50%);border-radius:50%;background:#ffcf1f;border:4px solid #1b1626;box-sizing:border-box}
 .rcR{position:absolute;right:var(--r);bottom:var(--b);display:grid;grid-template-columns:auto auto;gap:10px 12px;align-items:end;justify-items:center}
-.rcR .up{grid-column:2;width:var(--sb);height:var(--sb);background:rgba(47,143,255,.92);color:#fff}.rcR .br{grid-column:1;grid-row:2;width:var(--sb);height:var(--sb)}.rcR .mn{grid-column:2;grid-row:2;width:var(--mb);height:var(--mb);font-size:clamp(24px,4.3vmin,38px);background:rgba(232,48,46,.94);color:#fff}
+.rcR .up{grid-column:2;width:var(--sb);height:var(--sb);background:rgba(47,143,255,.92);color:#fff}.rcR .br{grid-column:1;grid-row:2;width:var(--sb);height:var(--sb)}.rcR .hn{grid-column:1;grid-row:1;justify-self:end;width:var(--hb);height:var(--hb);font-size:clamp(15px,2.4vmin,21px)}.rcR .mn{grid-column:2;grid-row:2;width:var(--mb);height:var(--mb);font-size:clamp(24px,4.3vmin,38px);background:rgba(232,48,46,.94);color:#fff}
 .kb .rcL,.kb .rcR,body:not(.kb) .kg{display:none}
 .kg{display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:600;font-size:17px}.kg em{font-style:normal}.kg span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .kg kbd{font:600 16px/1 Fredoka,sans-serif;min-width:36px;height:36px;padding:0 9px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1b1626;border:3px solid #1b1626;border-bottom-width:6px;border-radius:8px}.kg kbd svg{width:16px;height:16px}.kg kbd.dn{background:#ffcf1f;border-bottom-width:3px;transform:translateY(3px);height:33px}
 .rc .kg{position:absolute;bottom:var(--b);color:#fff}.rc .kg em{-webkit-text-stroke:5px #1b1626;paint-order:stroke fill}.rc .kg.a{left:var(--l)}.rc .kg.b{right:var(--r);justify-content:flex-end}
 @media (min-width:1200px) and (min-height:700px){.rc .kg{font-size:21px}.rc .kg kbd{font-size:20px;height:44px;min-width:44px}.rc .kg kbd.dn{height:41px}.rc .kg svg{width:20px;height:20px}}
 @media (max-width:900px){.rc .kg{flex-direction:column;gap:5px}.rc .kg.b{align-items:flex-end}}
-/* a phone held upright: brake above the main button */
-@media (max-width:520px){.rc{--pw:min(42vw,170px);--mb:min(25vw,100px);--sb:min(18vw,72px)}.rcR{grid-template-columns:auto;gap:9px}.rcR .up,.rcR .br,.rcR .mn{grid-column:1;grid-row:auto}}
+/* a phone held upright: the same places, closer together */
+@media (max-width:520px){.rc{--pw:min(42vw,170px);--mb:min(25vw,100px);--sb:min(18vw,72px)}.rcR{gap:9px}}
 /* the name of the view, for a moment, at the top out of the road's way */
 .rcV{position:absolute;top:calc(var(--t) + 58px);right:var(--r);background:#fff;color:#1b1626;border:4px solid #1b1626;border-radius:12px;padding:6px 12px;font-weight:600;font-size:17px;visibility:hidden}.rcV.on{visibility:visible}
 /* the key hints leave the road free after the first seconds of a run */
@@ -3445,16 +3445,16 @@ const RCICON = {
   sound: on => RCSVG(`<path d="M3 9h4l6-5v16l-6-5H3z" fill="${RCINK}"/>` + (on ? `<path d="M16 8q3 4 0 8M19 5q6 7 0 14" stroke="${RCINK}" stroke-width="2.6" fill="none"/>` : `<path d="M16 9l6 6m0-6l-6 6" stroke="${RCINK}" stroke-width="3"/>`))
 };
 /* o.host: an empty element that covers the screen while driving.
-   o.main, o.brake, o.up: the buttons bottom right (corner, beside it, above it). o.left: buttons above the steering pad. Each is { k, id, text, label }, where k is the letter in RACEKEYS and `once` a function for a tap instead of holding.
+   o.main, o.brake, o.up, o.horn: the buttons bottom right (corner, left of it, above it, the small one between those two). o.left: buttons above the steering pad. Each is { k, id, text, label }, where k is the letter in RACEKEYS and `once` a function for a tap instead of holding.
    o.space: the letter for the space bar when it isn't 'd'. o.live(): true while the player drives. o.pause(): P or Esc. o.view(): C. o.assist: { on(): is help on, set(v) } for the Assist switch and T.
    o.keys: what the hints say, [[letters, words], ...] for the left and the right side. */
 function raceControls(o) {
-  const IN = { st: 0, l: 0, r: 0 }, KEYS = {}, fingers = new Map(), list = [...(o.left || []), o.up, o.brake, o.main].filter(Boolean), map = { ...RACEKEYS, Space: o.space || 'd' }, once = { c: o.view, t: () => o.assist && flipAssist() };
+  const IN = { st: 0, l: 0, r: 0 }, KEYS = {}, fingers = new Map(), list = [...(o.left || []), o.up, o.horn, o.brake, o.main].filter(Boolean), map = { ...RACEKEYS, Space: o.space || 'd' }, once = { c: o.view, t: () => o.assist && flipAssist() };
   for (const b of list) { IN[b.k] = 0; if (b.once) once[b.k] = b.once; }
   const cap = { l: ['←', 'Left arrow', RCICON.l], r: ['→', 'Right arrow', RCICON.r], g: ['↑', 'Up arrow', RCICON.g], b: ['↓', 'Down arrow', RCICON.b], d: ['Space'], n: ['Shift'], h: ['H'], c: ['C'], t: ['T'], q: ['Q'], e: ['E'], p: ['P'] }; if (o.space) cap[o.space] = ['Space'];
   const but = (b, cls) => b ? `<b id="${b.id}" class="${cls}" role="button" aria-label="${b.label || b.text}">${b.text}</b>` : '', hint = rows => rows.map(([ks, t]) => `<span>${[...ks].map(k => `<kbd data-k="${k}"${cap[k][1] ? ` aria-label="${cap[k][1]}"` : ''}>${cap[k][2] || cap[k][0]}</kbd>`).join('')}<em>${t}</em></span>`).join('');
   o.host.classList.add('rc');
-  o.host.innerHTML = `<div class="rcL">${o.left ? `<div class="rcU">${o.left.map(b => but(b, 'sm')).join('')}</div>` : ''}<b id="rcS" role="slider" aria-label="Steer" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0">${RCICON.l}<i></i>${RCICON.r}</b></div><div class="rcR">${but(o.up, 'up')}${but(o.brake, 'br')}${but(o.main, 'mn')}</div><div class="kg a">${hint(o.keys[0])}</div><div class="kg b">${hint(o.keys[1])}</div>`;
+  o.host.innerHTML = `<div class="rcL">${o.left ? `<div class="rcU">${o.left.map(b => but(b, 'sm')).join('')}</div>` : ''}<b id="rcS" role="slider" aria-label="Steer" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0">${RCICON.l}<i></i>${RCICON.r}</b></div><div class="rcR">${but(o.up, 'up')}${but(o.horn, 'hn')}${but(o.brake, 'br')}${but(o.main, 'mn')}</div><div class="kg a">${hint(o.keys[0])}</div><div class="kg b">${hint(o.keys[1])}</div>`;
   const pad = o.host.querySelector('#rcS'), knob = pad.querySelector('i'), el = {}; for (const b of list) el[b.id] = o.host.querySelector('#' + b.id);
   // a thumb on the pad steers until it lifts, wherever it goes; a thumb on the right may slide from one button to the next
   const read = () => {
@@ -3504,6 +3504,29 @@ function garageLoadMessage(el, message, failed = false) {
   el.classList.toggle('garage-load--failed', failed);
   if (title) title.textContent = message;
   else el.textContent = message;
+}
+
+// ===== horns: every car has its own. n = notes that sound together, each [start, how long, Hz, Hz at the end]; w = wave, c = how bright, v = how loud, vib = wobble in Hz =====
+const both = (t, d, ...f) => f.map(q => [t, d, q]), beeps = (T, d, ...f) => T.flatMap(t => both(t, d, ...f));
+const HORN = {
+  optima: { n: both(0, .5, 415, 523) }, suv: { n: both(0, .6, 349, 440), c: 2000 }, truck: { n: both(0, .8, 220, 294, 349), c: 1900, v: 1.15 }, odyssey: { n: both(0, .45, 440, 523, 659), c: 2400, v: 1.05 }, transit: { n: beeps([0, .24], .17, 370, 466) },
+  coop: { n: beeps([0, .2], .13, 622), w: 'square', c: 2600 }, zip: { n: beeps([0, .16, .32], .1, 784, 988), w: 'square' }, boulder: { n: both(0, .9, 156, 196, 233), c: 1500, v: 1.2 }, ae86: { n: beeps([0, .22], .16, 494, 587), c: 3200 },
+  bug: { n: [[0, .13, 392, 370], [.19, .3, 392, 370]], w: 'square', c: 1500 }, jeep: { n: both(0, .55, 294, 392), w: 'square', c: 1700 }, tesla: { n: both(0, .55, 523, 659, 784), w: 'triangle', c: 4000, v: 1.5 }, esc: { n: both(0, .85, 311, 392, 466), c: 2600 },
+  stang: { n: both(0, .65, 330, 415), c: 3400, v: 1.1 }, sprinkle: { n: [[0, .14, 523], [.15, .14, 659], [.3, .14, 784], [.45, .32, 1047]], w: 'square', c: 3000 }, rx7: { n: beeps([0, .15], .11, 554, 698), c: 4200 }, s15: { n: both(0, .4, 466, 554), c: 3800 },
+  supra: { n: [...both(0, .16, 440, 554), ...both(.21, .42, 440, 554)], c: 3600 }, camper: { n: [[0, .18, 330, 311], [.25, .18, 330, 311], [.5, .34, 330, 294]], w: 'square', c: 1300 }, rod: { n: [[0, .28, 220, 520], [.28, .55, 520, 175]], c: 1700, v: 1.3 }, m3: { n: both(0, .5, 392, 494, 587), c: 3000 },
+  dmc: { n: [[0, .5, 330, 660], [.12, .5, 415, 831]], c: 2400 }, sbus: { n: [...both(0, .28, 185, 233), ...both(.36, .75, 185, 233)], c: 1400, v: 1.2 }, comet: { n: [[0, .1, 880], [.1, .1, 1175], [.2, .1, 880], [.3, .1, 1175], [.4, .24, 1397]], w: 'square', c: 4200 }, puppy: { n: [[0, .13, 380, 190], [.24, .13, 420, 200], [.48, .17, 460, 180]], c: 1500, v: 1.5, vib: 34 },
+  brick: { n: [[0, .16, 260, 390], [.17, .26, 390, 230]], w: 'square', c: 1100, v: 1.3 }, rig: { n: both(0, 1.3, 117, 147, 175, 233), c: 1500, v: 1.35 }, sundae: { n: [[0, .2, 1047], [.18, .2, 1319], [.36, .2, 1568], [.54, .2, 1319], [.72, .45, 2093]], w: 'triangle', c: 6000, v: 1.6 }, jingle: { n: [0, .12, .24, .42, .54, .66].flatMap(t => both(t, .16, 2093, 2637, 3136)), w: 'triangle', c: 9000, v: 1.5, vib: 18 },
+  ev9: { n: [...both(0, .5, 349, 523), [.12, .5, 698]], w: 'triangle', c: 3600, v: 1.5 }, cx50: { n: beeps([0, .24], .18, 392, 494), c: 2900 }, 
+  cable: { n: [0, .16, .32, .56, .72].flatMap(t => both(t, .13, 1568, 2349)), w: 'triangle', c: 7000, v: 1.3 }, // a cable car's bell
+  gt86: { n: [...both(0, .14, 523, 622), ...both(.18, .3, 466, 554)], c: 3400 },
+  f40: { n: [[0, .15, 587], [0, .15, 740], [.16, .15, 740], [.16, .15, 880], [.32, .4, 587], [.32, .4, 880]], c: 4200 }
+};
+let honkTo = 0; // the music steps back until then
+// k = how loud (1 = your own), bend = a little higher or lower, so two cars of a kind differ. A = the audio context, out = where to
+function playHorn(id, k = 1, bend = 1, A = AC, out = null) {
+  if (!A || A === AC && muted()) return; const H = HORN[id] || HORN.optima, t0 = A.currentTime + .005, lp = A.createBiquadFilter(), g = A.createGain(), many = Math.max(...H.n.map(q => H.n.filter(p => p[0] < q[0] + q[1] && q[0] < p[0] + p[1]).length)); lp.type = 'lowpass'; lp.frequency.value = H.c || 2800; lp.Q.value = .8; g.gain.value = .34 * (H.v || 1) * k / Math.sqrt(many); lp.connect(g); g.connect(out || outNode());
+  let end = 0; for (const [t, d, f, f2] of H.n) { const o = A.createOscillator(), e = A.createGain(), a = t0 + t; o.type = H.w || 'sawtooth'; o.frequency.setValueAtTime(f * bend, a); if (f2) o.frequency.exponentialRampToValueAtTime(f2 * bend, a + d); e.gain.setValueAtTime(0, a); e.gain.linearRampToValueAtTime(1, a + .012); e.gain.setValueAtTime(H.w === 'triangle' ? .7 : 1, a + d * .75); e.gain.linearRampToValueAtTime(0, a + d); if (H.vib) { const l = A.createOscillator(), q = A.createGain(); l.frequency.value = H.vib; q.gain.value = f * .05; l.connect(q); q.connect(o.frequency); l.start(a); l.stop(a + d); } o.connect(e); e.connect(lp); o.start(a); o.stop(a + d + .02); end = Math.max(end, t + d); }
+  if (A === AC && k > .4) honkTo = Math.max(honkTo, performance.now() + end * 1000 + 120); return end;
 }
 
 // ===== music of the three racing games: "Midnight Donuts", one tune, played a little differently by each game (TWISTS) and fuller while a run goes well (heat) =====
@@ -4449,7 +4472,7 @@ let talkTo = 0; // when the voice should be done. Some phones say "speaking" for
 function music(on) {
   if (!AC || muted() || !on) { if (MUS && mT) MUS.gain.setTargetAtTime(0, AC.currentTime, .05); mT = 0; if (hum && muted()) loudOn(); return; }
   const now = AC.currentTime; let talk = false; try { talk = performance.now() < talkTo && speechSynthesis.speaking; } catch (e) {} const loud = LS ? .4 : mode === 'home' ? .6 : .85;
-  mus().gain.setTargetAtTime(talk ? (IOS ? loud * .6 : .16) : loud, now, talk ? .06 : .4); // iPhones already turn everything else down while they talk
+  mus().gain.setTargetAtTime(talk ? (IOS ? loud * .6 : .16) : performance.now() < honkTo ? loud * .3 : loud, now, talk || performance.now() < honkTo ? .05 : .4); // iPhones already turn everything else down while they talk
   keepTime(now);
 }
 let voice = null; const pickVoice = () => { try { const l = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = l.find(v => /premium|enhanced|natural/i.test(v.name)) || l.find(v => /samantha|google us|aria|jenny/i.test(v.name)) || l.find(v => /US/.test(v.lang)) || l[0] || null; } catch (e) {} };
@@ -4619,9 +4642,9 @@ const PIPS = '<i class="pips"><u></u><u></u><u></u></i>';
 let boostWas = false, driftWas = false, tapAt = -9e9, tapEnd = -9e9, twice = -9e9, gestureGen = 0;
 function resetRaceGestures() { boostWas = !!(RC.on('n') || RC.on('g')); driftWas = !!RC.on('d'); tapAt = tapEnd = twice = -9e9; gestureGen++; }
 function paintBoost(got) { const q = S && S.store || []; for (const p of document.querySelectorAll('.pips')) [...p.children].forEach((u, i) => { u.style.background = q[i] ? LVC[q[i]] : ''; u.classList.toggle('on', !!q[i]); }); const b = RC.el.cN; b.classList.toggle('none', !q.length); b.setAttribute('aria-label', `Boost: ${q.length} saved`); if (got) { b.classList.remove('got'); void b.offsetWidth; b.classList.add('got'); } }
-const RC = raceControls({ host: $('ctl'), main: { k: 'd', id: 'cD', text: 'Drift' }, brake: { k: 'b', id: 'cB', text: 'Brake' }, up: { k: 'n', id: 'cN', text: 'Boost' + PIPS, label: 'Boost' }, live: () => mode === 'race' && !paused, pause: onEsc, view: swapView, assist: { on: () => SAVE.mode < 2, set: v => { setMode(v ? SAVE.helped : 2); if (S && S.setMode && mode === 'race') { S.setMode(SAVE.mode); for (let i = 0; i < 3; i++) $('ctl').classList.toggle('m' + i, i === SAVE.mode); $('sci').classList.toggle('ez', !SAVE.mode); $('tip').classList.add('hide'); readIn(); } } }, keys: [[['lr', 'Steer']], [['d', 'Drift'], ['b', 'Brake'], ['p', 'Pause'], ['g', 'Boost' + PIPS]]] });
+const RC = raceControls({ host: $('ctl'), main: { k: 'd', id: 'cD', text: 'Drift' }, brake: { k: 'b', id: 'cB', text: 'Brake' }, up: { k: 'n', id: 'cN', text: 'Boost' + PIPS, label: 'Boost' }, horn: { k: 'h', id: 'cH', text: 'Horn', once: () => { ac(true); playHorn(SAVE.car); } }, live: () => mode === 'race' && !paused, pause: onEsc, view: swapView, assist: { on: () => SAVE.mode < 2, set: v => { setMode(v ? SAVE.helped : 2); if (S && S.setMode && mode === 'race') { S.setMode(SAVE.mode); for (let i = 0; i < 3; i++) $('ctl').classList.toggle('m' + i, i === SAVE.mode); $('sci').classList.toggle('ez', !SAVE.mode); $('tip').classList.add('hide'); readIn(); } } }, keys: [[['lr', 'Steer']], [['d', 'Drift'], ['b', 'Brake'], ['p', 'Pause'], ['h', 'Horn'], ['g', 'Boost' + PIPS]]] });
 RC.switches($('pSw'), { sound: { on: () => !muted(), flip: () => { ac(true); $('mute').onclick(); } }, more: [['Auto boost', 'auto'], ['Physics', 'phys'], ['Math', 'calc']].map(([name, k]) => ({ name, on: () => SAVE[k], flip: () => { SAVE[k] = SAVE[k] ? 0 : 1; save(); SFX.click(); paintSw(); sciDraw(true); calDraw(true); } })), view: swapView });
-$('pK').innerHTML = RC.hint([['lr', 'Steer'], ['d', 'Drift, twice: boost'], ['b', 'Brake'], ['g', 'Boost'], ['t', 'Assist'], ['c', 'View'], ['p', 'Pause']]);
+$('pK').innerHTML = RC.hint([['lr', 'Steer'], ['d', 'Drift, twice: boost'], ['b', 'Brake'], ['g', 'Boost'], ['h', 'Horn'], ['t', 'Assist'], ['c', 'View'], ['p', 'Pause']]);
 function readIn() { // the car speeds up by itself in every mode. On Easy it also steers itself, and any driving key drifts
   const k = RC.KEYS, br = RC.on('b'); IN.steer = RC.steer(); IN.drift = RC.on('d') || SAVE.mode === 0 && !!(k.l || k.r || k.b); IN.brake = br ? 1 : 0; IN.gas = br ? 0 : 1;
   const bo = RC.on('n') || RC.on('g'); if (bo && !boostWas && mode === 'race' && !paused && S && S.fire) S.fire(); boostWas = bo; // one press uses one boost, however long it is held
